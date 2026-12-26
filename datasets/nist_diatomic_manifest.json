@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "source": "NIST Computational Chemistry Comparison and Benchmark Database",
+  "property": "spectroscopic equilibrium bond length (re)",
+  "unit": "angstrom",
+  "scope": "Four ground-state neutral singlet diatomics; values from individual experimental geometry pages, rounded to displayed internal-coordinate precision.",
+  "cases": [
+    {"id":"H2","symbols":["H","H"],"reference_angstrom":0.741,"url":"https://cccbdb.nist.gov/expgeom2x.asp?casno=1333740","source_reference":"1979HUB/HER","precision_angstrom":0.001},
+    {"id":"N2","symbols":["N","N"],"reference_angstrom":1.098,"url":"https://cccbdb.nist.gov/expgeom2x.asp?casno=7727379","source_reference":"1979HUB/HER","precision_angstrom":0.001},
+    {"id":"LiH","symbols":["Li","H"],"reference_angstrom":1.595,"url":"https://cccbdb.nist.gov/expgeom2x.asp?casno=7580678","source_reference":"NISTdiatomic; 7Li 1H","precision_angstrom":0.001},
+    {"id":"Li2","symbols":["Li","Li"],"reference_angstrom":2.673,"url":"https://cccbdb.nist.gov/expgeom2x.asp?casno=14452596","source_reference":"1979HUB/HER","precision_angstrom":0.001}
+  ]
+}

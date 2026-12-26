@@ -1,4 +1,4 @@
-# ChemGuard-AI v0.4.0
+# ChemGuard-AI v0.5.0
 
 **A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
 
@@ -14,6 +14,17 @@ flowchart LR
     F --> G[Next supplied candidate or human review]
     G --> B
 ```
+
+## v0.5: independent experimental validation
+
+Four NIST CCCBDB experimental equilibrium bond lengths are compared against eight fresh PySCF RHF/MP2 cc-pVDZ electronic-energy minima. The recorded results have **3 pass, 5 fail**, using a predefined exploratory 0.020 Å tolerance. RHF and MP2 mean absolute errors are 0.04671 and 0.04006 Å respectively. This is a small experimental validation pilot, not a general accuracy or safety claim.
+
+```bash
+python -m pip install -e ".[science,dev]"
+chemguard experiment datasets/nist_diatomic_manifest.json --output my_experiment.json
+```
+
+Exit 1 is expected because real discrepancies are retained. See [reference manifest](datasets/nist_diatomic_manifest.json), [measured results](datasets/nist_diatomic_results.json) and [reproduction guide](docs/EXPERIMENTAL_VALIDATION.md). The release also provides a local revised MD17 NPZ-to-ASE converter; its schema/unit tests use synthetic fixtures, not downloaded rMD17 data.
 
 ## v0.4: real cclib dataset intake and integrity auditing
 

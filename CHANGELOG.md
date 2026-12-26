@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Add independent NIST experimental geometry reference manifest and eight fresh PySCF RHF/MP2 minima.
+- Retain three passes and five tolerance failures with signed errors and method-specific metrics.
+- Add experiment CLI, recorded-result dashboard and reproduction guide.
+- Add local revised MD17 NPZ-to-ASE conversion with frame provenance and unit checks (synthetic adapter tests only).
+
 ## 0.4.0
 
 - Add cclib dataset manifest, hash-pinned retrieval, normalization and batch integrity audits across ORCA, Gaussian, GAMESS and NWChem.

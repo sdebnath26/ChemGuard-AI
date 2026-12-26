@@ -87,3 +87,14 @@ with st.expander("Real cclib dataset integrity audit (v0.4)"):
                       "Verdict":c["audit"]["verdict"],"Findings requiring attention":", ".join(
                       f["code"] for f in c["audit"]["findings"] if f["status"]!="pass")}
                       for c in dataset["cases"]],hide_index=True)
+
+with st.expander("Independent experimental geometry benchmark (v0.5)"):
+    report_path = Path(__file__).resolve().parent / "datasets" / "nist_diatomic_results.json"
+    report = json.loads(report_path.read_text())
+    st.caption("Recorded PySCF results against NIST spectroscopy; exploratory tolerance 0.020 Å.")
+    st.write(report["counts"])
+    st.dataframe([{"Molecule": c["id"], "Method": c["candidate"]["method"],
+                   "Experiment (Å)": c["reference"]["reference_angstrom"],
+                   "Calculated (Å)": c["candidate"].get("bond_length_angstrom"),
+                   "Verdict": c["audit"]["verdict"]} for c in report["cases"]],hide_index=True)
+    st.json(report["metrics"])

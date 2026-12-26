@@ -1,0 +1,444 @@
+{
+  "scope": "Four rounded experimental equilibrium distances vs eight fresh gas-phase electronic-energy minima. Small exploratory pilot, not a general accuracy benchmark.",
+  "reference_manifest_sha256": "6fcc3584758dd2159db2394fb63a523d9b948f9250c938224d2b0ec62b80f690",
+  "tolerance_angstrom": 0.02,
+  "counts": {
+    "pass": 3,
+    "fail": 5,
+    "review": 0
+  },
+  "metrics": {
+    "RHF": {
+      "n_compared": 4,
+      "n_planned": 4,
+      "mae_angstrom": 0.04671273133396561,
+      "rmse_angstrom": 0.06951075743553507,
+      "max_abs_angstrom": 0.13517862244179124
+    },
+    "MP2": {
+      "n_compared": 4,
+      "n_planned": 4,
+      "mae_angstrom": 0.040057593328392566,
+      "rmse_angstrom": 0.05284840873584704,
+      "max_abs_angstrom": 0.09862262613177908
+    }
+  },
+  "cases": [
+    {
+      "id": "H2",
+      "reference": {
+        "id": "H2",
+        "symbols": [
+          "H",
+          "H"
+        ],
+        "reference_angstrom": 0.741,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=1333740",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "RHF",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 0.7479543667022579,
+        "energy_hartree": -1.12874611595858,
+        "bracket_angstrom": [
+          0.45,
+          1.4
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -1.5355015037243902e-06,
+        "local_curvature_hartree_per_angstrom2": 1.430929538415171
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "pass",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "",
+            "evidence": {
+              "reference_angstrom": 0.741,
+              "candidate_angstrom": 0.7479543667022579,
+              "signed_error_angstrom": 0.006954366702257908,
+              "absolute_error_angstrom": 0.006954366702257908,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "H2",
+      "reference": {
+        "id": "H2",
+        "symbols": [
+          "H",
+          "H"
+        ],
+        "reference_angstrom": 0.741,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=1333740",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "MP2",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 0.7543620446482389,
+        "energy_hartree": -1.1552182822117172,
+        "bracket_angstrom": [
+          0.45,
+          1.4
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -1.5176028211882908e-06,
+        "local_curvature_hartree_per_angstrom2": 1.379792790245915
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "pass",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "",
+            "evidence": {
+              "reference_angstrom": 0.741,
+              "candidate_angstrom": 0.7543620446482389,
+              "signed_error_angstrom": 0.013362044648238869,
+              "absolute_error_angstrom": 0.013362044648238869,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N2",
+      "reference": {
+        "id": "N2",
+        "symbols": [
+          "N",
+          "N"
+        ],
+        "reference_angstrom": 1.098,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7727379",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "RHF",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 1.0773010781278198,
+        "energy_hartree": -108.95555878730005,
+        "bracket_angstrom": [
+          0.7,
+          1.6
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -6.893110082728526e-06,
+        "local_curvature_hartree_per_angstrom2": 7.1988251306720485
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "fail",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "Investigate method/basis limitations; this threshold is exploratory.",
+            "evidence": {
+              "reference_angstrom": 1.098,
+              "candidate_angstrom": 1.0773010781278198,
+              "signed_error_angstrom": -0.020698921872180254,
+              "absolute_error_angstrom": 0.020698921872180254,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "N2",
+      "reference": {
+        "id": "N2",
+        "symbols": [
+          "N",
+          "N"
+        ],
+        "reference_angstrom": 1.098,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7727379",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "MP2",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 1.129300131213121,
+        "energy_hartree": -109.26716700556442,
+        "bracket_angstrom": [
+          0.7,
+          1.6
+        ],
+        "n_energy_evaluations": 16,
+        "local_slope_hartree_per_angstrom": -6.37750474652421e-06,
+        "local_curvature_hartree_per_angstrom2": 4.481205479578421
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "fail",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "Investigate method/basis limitations; this threshold is exploratory.",
+            "evidence": {
+              "reference_angstrom": 1.098,
+              "candidate_angstrom": 1.129300131213121,
+              "signed_error_angstrom": 0.03130013121312092,
+              "absolute_error_angstrom": 0.03130013121312092,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "LiH",
+      "reference": {
+        "id": "LiH",
+        "symbols": [
+          "Li",
+          "H"
+        ],
+        "reference_angstrom": 1.595,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7580678",
+        "source_reference": "NISTdiatomic; 7Li 1H",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "RHF",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 1.619019014319633,
+        "energy_hartree": -7.983685889737529,
+        "bracket_angstrom": [
+          0.9,
+          2.6
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -1.4244916357597504e-07,
+        "local_curvature_hartree_per_angstrom2": 0.23631396928180948
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "fail",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "Investigate method/basis limitations; this threshold is exploratory.",
+            "evidence": {
+              "reference_angstrom": 1.595,
+              "candidate_angstrom": 1.619019014319633,
+              "signed_error_angstrom": 0.024019014319633047,
+              "absolute_error_angstrom": 0.024019014319633047,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "LiH",
+      "reference": {
+        "id": "LiH",
+        "symbols": [
+          "Li",
+          "H"
+        ],
+        "reference_angstrom": 1.595,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=7580678",
+        "source_reference": "NISTdiatomic; 7Li 1H",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "MP2",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 1.6119455713204314,
+        "energy_hartree": -8.006464471217713,
+        "bracket_angstrom": [
+          0.9,
+          2.6
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -8.23066059751909e-08,
+        "local_curvature_hartree_per_angstrom2": 0.23003658000675387
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "pass",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "",
+            "evidence": {
+              "reference_angstrom": 1.595,
+              "candidate_angstrom": 1.6119455713204314,
+              "signed_error_angstrom": 0.016945571320431396,
+              "absolute_error_angstrom": 0.016945571320431396,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "Li2",
+      "reference": {
+        "id": "Li2",
+        "symbols": [
+          "Li",
+          "Li"
+        ],
+        "reference_angstrom": 2.673,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=14452596",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "RHF",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 2.8081786224417913,
+        "energy_hartree": -14.87003609188467,
+        "bracket_angstrom": [
+          1.6,
+          4.0
+        ],
+        "n_energy_evaluations": 14,
+        "local_slope_hartree_per_angstrom": -1.3248069308247068e-08,
+        "local_curvature_hartree_per_angstrom2": 0.05385586732131742
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "fail",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "Investigate method/basis limitations; this threshold is exploratory.",
+            "evidence": {
+              "reference_angstrom": 2.673,
+              "candidate_angstrom": 2.8081786224417913,
+              "signed_error_angstrom": 0.13517862244179124,
+              "absolute_error_angstrom": 0.13517862244179124,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "Li2",
+      "reference": {
+        "id": "Li2",
+        "symbols": [
+          "Li",
+          "Li"
+        ],
+        "reference_angstrom": 2.673,
+        "url": "https://cccbdb.nist.gov/expgeom2x.asp?casno=14452596",
+        "source_reference": "1979HUB/HER",
+        "precision_angstrom": 0.001
+      },
+      "candidate": {
+        "method": "MP2",
+        "basis": "cc-pVDZ",
+        "engine": "PySCF 2.15.1",
+        "charge": 0,
+        "multiplicity": 1,
+        "frozen_core_electrons": 0,
+        "environment": "gas_phase",
+        "property": "electronic_energy_minimum_bond_length",
+        "bond_length_angstrom": 2.771622626131779,
+        "energy_hartree": -14.889846819163864,
+        "bracket_angstrom": [
+          1.6,
+          4.0
+        ],
+        "n_energy_evaluations": 15,
+        "local_slope_hartree_per_angstrom": -3.83248988100604e-09,
+        "local_curvature_hartree_per_angstrom2": 0.05262084101786968
+      },
+      "audit": {
+        "kind": "experimental_geometry",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "experiment.bond_length",
+            "status": "fail",
+            "message": "Computed equilibrium bond length compared with experimental reference.",
+            "feedback": "Investigate method/basis limitations; this threshold is exploratory.",
+            "evidence": {
+              "reference_angstrom": 2.673,
+              "candidate_angstrom": 2.771622626131779,
+              "signed_error_angstrom": 0.09862262613177908,
+              "absolute_error_angstrom": 0.09862262613177908,
+              "tolerance_angstrom": 0.02
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

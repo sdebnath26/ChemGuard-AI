@@ -1,5 +1,6 @@
 import argparse
 import json
+import zipfile
 from pathlib import Path
 from .harness import audit, review_candidates
 from .benchmark import run_benchmark
@@ -33,11 +34,30 @@ def main(argv=None):
     p.add_argument("cache",type=Path)
     p.add_argument("--fetch",action="store_true",help="Explicitly download pinned cclib-data blobs")
     p.add_argument("--output",type=Path)
+    p = sub.add_parser("experiment")
+    p.add_argument("manifest", type=Path)
+    p.add_argument("--output", type=Path)
+    p = sub.add_parser("rmd17")
+    p.add_argument("source", type=Path)
+    p.add_argument("destination", type=Path)
+    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--stride", type=int, default=1)
+    p.add_argument("--count", type=int, default=100)
     p = sub.add_parser("benchmark")
     p.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "dataset":
+        if args.command == "experiment":
+            from .experiment import run_experiment
+            result=run_experiment(args.manifest)
+            code=1 if result["counts"]["fail"] else 2 if result["counts"]["review"] else 0
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "rmd17":
+            from .rmd17 import convert_rmd17
+            result=convert_rmd17(args.source,args.destination,start=args.start,stride=args.stride,count=args.count)
+            code=0
+        elif args.command == "dataset":
             from .dataset import run_dataset,fetch_manifest_logs
             if args.fetch:
                 fetch_manifest_logs(args.manifest,args.cache)
@@ -90,7 +110,7 @@ def main(argv=None):
                 code = 0 if result["admitted_attempt"] is not None else 1
         print(json.dumps(result, indent=2, allow_nan=False))
         return code
-    except (ValueError, OSError, OverflowError, ImportError) as e:
+    except (ValueError, OSError, OverflowError, ImportError, zipfile.BadZipFile) as e:
         parser.exit(3, f"Input error: {e}\n")
 
 if __name__ == "__main__":

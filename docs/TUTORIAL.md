@@ -234,3 +234,7 @@ chemguard dataset datasets/cclib_manifest.json reference_cache/cclib --fetch --o
 ```
 
 The manifest pins source hashes. The cache is local and excluded from Git. Examine the report's per-record findings: 6 pass, 4 review, and 1 fail in the cclib 1.8.1 pilot. A nonzero exit is expected for this dataset. The reported NWChem spin inconsistency is a parsed-metadata issue to investigate, not evidence the original calculation failed. This pipeline is a real-data integrity audit; the three-case v0.3 cross-engine experiment is still the independent numerical validation.
+
+## Independent experimental benchmark (v0.5)
+
+Run the NIST experiment described in [the validation guide](EXPERIMENTAL_VALIDATION.md). Inspect each computed bond length and its error against spectroscopy. Why do some calculations fail despite SCF convergence? Compare RHF and MP2 MAE, and remember that the four-molecule pilot is not a general performance claim. The expected CLI exit is 1; the output report remains useful.
