@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this prototype, cite the repository and its architectural inspiration."
 title: "ChemGuard-AI: A feedback-guided computational chemistry validation harness"
-version: 0.5.0
+version: 0.6.0
 type: software
 authors:
   - name: "ChemGuard-AI contributors"
@@ -21,3 +21,13 @@ references:
         given-names: Hao
     year: 2026
     url: "https://arxiv.org/abs/2610.24744"
+  - type: article
+    title: "On the role of gradients for machine learning of molecular energies and forces"
+    authors:
+      - family-names: Christensen
+        given-names: Anders S.
+      - family-names: von Lilienfeld
+        given-names: O. Anatole
+    year: 2020
+    doi: "10.1088/2632-2153/abba6f"
+    url: "https://github.com/andersx/rmd17-npz"

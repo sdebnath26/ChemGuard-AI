@@ -98,3 +98,16 @@ with st.expander("Independent experimental geometry benchmark (v0.5)"):
                    "Calculated (Å)": c["candidate"].get("bond_length_angstrom"),
                    "Verdict": c["audit"]["verdict"]} for c in report["cases"]],hide_index=True)
     st.json(report["metrics"])
+
+with st.expander("Real rMD17 benchmark (v0.6)"):
+    report_path=Path(__file__).resolve().parent/"datasets"/"rmd17_ethanol_results.json"
+    report=json.loads(report_path.read_text())
+    st.caption("Recorded comparison of original and revised DFT data; not MLFF predictions.")
+    metrics=report["original_vs_revised"]
+    a,b,c=st.columns(3)
+    a.metric("Configurations",report["n_frames"])
+    b.metric("Relative energy MAE (eV/atom)",f'{metrics["relative_energy_ev_per_atom"]["mae"]:.6f}')
+    c.metric("Force MAE (eV/Å)",f'{metrics["force_ev_per_angstrom"]["mae"]:.6f}')
+    st.write("Frame verdicts",metrics["frame_verdicts"])
+    st.caption("Controlled errors on real reference arrays (not AI-generated outputs).")
+    st.json(report["controlled_challenges"])

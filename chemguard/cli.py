@@ -43,11 +43,30 @@ def main(argv=None):
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--stride", type=int, default=1)
     p.add_argument("--count", type=int, default=100)
+    p = sub.add_parser("rmd17-benchmark")
+    p.add_argument("source",type=Path)
+    p.add_argument("--fetch",action="store_true")
+    p.add_argument("--output",type=Path)
+    p = sub.add_parser("qcschema")
+    p.add_argument("source",type=Path)
+    p.add_argument("destination",type=Path)
     p = sub.add_parser("benchmark")
     p.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "experiment":
+        if args.command == "rmd17-benchmark":
+            from .rmd17_benchmark import fetch_ethanol,run_rmd17_benchmark
+            if args.fetch:
+                fetch_ethanol(args.source)
+            result=run_rmd17_benchmark(args.source)
+            code=int(result["controlled_challenges"]["verdict_accuracy"]!=1.0)
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "qcschema":
+            from .qcschema import convert_qcschema
+            result=convert_qcschema(args.source,args.destination)
+            code=0
+        elif args.command == "experiment":
             from .experiment import run_experiment
             result=run_experiment(args.manifest)
             code=1 if result["counts"]["fail"] else 2 if result["counts"]["review"] else 0

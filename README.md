@@ -1,4 +1,4 @@
-# ChemGuard-AI v0.5.0
+# ChemGuard-AI v0.6.0
 
 **A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
 
@@ -14,6 +14,18 @@ flowchart LR
     F --> G[Next supplied candidate or human review]
     G --> B
 ```
+
+## v0.6: real 1,000-frame comparative benchmark
+
+ChemGuard validates the public rMD17 ethanol test split 01, comparing original and revised DFT energies and forces on 1,000 corresponding snapshots. The hash-pinned [manifest](datasets/rmd17_ethanol_manifest.json) and [actual results](datasets/rmd17_ethanol_results.json) retain all scientific discrepancies: aligned energy MAE 0.004347 eV/atom, force component MAE 0.184272 eV/Å, 1,000/1,000 frame tolerance failures. Four thousand controlled challenges (exact reference, energy error, force error, nonfinite force) achieve 100% verdict accuracy. These are artificial defects on real reference arrays, not model outputs or general safety scores.
+
+```bash
+python -m pip install -e ".[science,dev]"
+chemguard rmd17-benchmark reference_cache/rmd17/ethanol_test_01.npz --fetch --output my_rmd17_results.json
+chemguard qcschema exported_gradient_records.json reference.extxyz
+```
+
+The local QCSchema v1 gradient adapter was tested with fixtures and a fresh PySCF gradient; the public QCArchive server was unreachable during this release. See [benchmark interpretation and reproduction](docs/RMD17_BENCHMARK.md). No raw external data is bundled.
 
 ## v0.5: independent experimental validation
 

@@ -238,3 +238,7 @@ The manifest pins source hashes. The cache is local and excluded from Git. Exami
 ## Independent experimental benchmark (v0.5)
 
 Run the NIST experiment described in [the validation guide](EXPERIMENTAL_VALIDATION.md). Inspect each computed bond length and its error against spectroscopy. Why do some calculations fail despite SCF convergence? Compare RHF and MP2 MAE, and remember that the four-molecule pilot is not a general performance claim. The expected CLI exit is 1; the output report remains useful.
+
+## Test on real molecular-dynamics data (v0.6)
+
+Run the [rMD17 benchmark](RMD17_BENCHMARK.md) to compare the corresponding original and revised DFT energies and forces. Examine raw versus aligned energy errors and why a frame can fail the force threshold even when its relative energy is accurate. The 4,000 controlled examples show how the harness recognizes deliberately introduced data errors; they are not independent model outputs. Export your own aligned MLFF predictions separately to evaluate a model.

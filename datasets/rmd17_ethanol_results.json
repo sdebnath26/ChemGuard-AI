@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "source_sha256": "c3594a0f93d5992e02f9eb671392fb2e5021b3fa4f902417886966d1e4f64e1e",
+  "source_url": "https://raw.githubusercontent.com/andersx/rmd17-npz/4f6bb0a186822c90d47cd98b7a27991fe0b3173b/rmd17-npz/rmd17_ethanol_test_01.npz",
+  "n_frames": 1000,
+  "n_atoms": 9,
+  "n_force_components": 27000,
+  "scope": "Paired original/revised DFT data on the same ethanol snapshots; not MLFF predictions or independent samples.",
+  "thresholds": {
+    "energy_mae_ev_per_atom": 0.01,
+    "force_mae_ev_per_angstrom": 0.05
+  },
+  "original_vs_revised": {
+    "raw_energy_ev_per_atom": {
+      "mae": 0.5773625256344264,
+      "rmse": 0.5773841655106295,
+      "max_abs": 0.5944992241134565,
+      "p95_abs": 0.5861131937881561
+    },
+    "reference_alignment": {
+      "mode": "single fixed first-frame anchor",
+      "old_index": 26369,
+      "removed_offset_ev": -5.213930765364239
+    },
+    "relative_energy_ev_per_atom": {
+      "mae": 0.004346586584774538,
+      "rmse": 0.005370511688365637,
+      "max_abs": 0.01517358351742991,
+      "p95_abs": 0.010450360550147603
+    },
+    "force_ev_per_angstrom": {
+      "mae": 0.18427246395180413,
+      "rmse": 0.244503736298348,
+      "max_abs": 1.0437984963884284,
+      "p95_abs": 0.4969555590542056
+    },
+    "frame_verdicts": {
+      "pass": 0,
+      "fail": 1000,
+      "review": 0
+    },
+    "worst_force_frames": [
+      {
+        "old_index": 149164,
+        "force_mae_ev_per_angstrom": 0.23616423284277374
+      },
+      {
+        "old_index": 506919,
+        "force_mae_ev_per_angstrom": 0.23359909446219765
+      },
+      {
+        "old_index": 24175,
+        "force_mae_ev_per_angstrom": 0.2310211044769586
+      },
+      {
+        "old_index": 103621,
+        "force_mae_ev_per_angstrom": 0.230831151435225
+      },
+      {
+        "old_index": 103555,
+        "force_mae_ev_per_angstrom": 0.23026590076573658
+      },
+      {
+        "old_index": 200747,
+        "force_mae_ev_per_angstrom": 0.22720009012905826
+      },
+      {
+        "old_index": 510417,
+        "force_mae_ev_per_angstrom": 0.22572575799498418
+      },
+      {
+        "old_index": 123701,
+        "force_mae_ev_per_angstrom": 0.22505239787937314
+      },
+      {
+        "old_index": 302242,
+        "force_mae_ev_per_angstrom": 0.22413507482551592
+      },
+      {
+        "old_index": 205470,
+        "force_mae_ev_per_angstrom": 0.22364032638403206
+      }
+    ]
+  },
+  "controlled_challenges": {
+    "scope": "Deterministic perturbations of real revised DFT arrays; not model outputs or adversarial safety evaluation.",
+    "n_cases": 4000,
+    "verdict_accuracy": 1.0,
+    "failure_detection_recall": 1.0,
+    "clean_false_alarm_rate": 0.0,
+    "cases_by_type": {
+      "clean_reference": {
+        "expected": "pass",
+        "counts": {
+          "pass": 1000
+        }
+      },
+      "energy_error": {
+        "expected": "fail",
+        "counts": {
+          "fail": 1000
+        }
+      },
+      "force_error": {
+        "expected": "fail",
+        "counts": {
+          "fail": 1000
+        }
+      },
+      "nonfinite_force": {
+        "expected": "fail",
+        "counts": {
+          "fail": 1000
+        }
+      }
+    }
+  }
+}

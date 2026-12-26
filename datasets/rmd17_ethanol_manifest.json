@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "dataset": "revised MD17 ethanol test split 01",
+  "source_url": "https://raw.githubusercontent.com/andersx/rmd17-npz/4f6bb0a186822c90d47cd98b7a27991fe0b3173b/rmd17-npz/rmd17_ethanol_test_01.npz",
+  "source_commit": "4f6bb0a186822c90d47cd98b7a27991fe0b3173b",
+  "git_blob_sha1": "b329524f5f108a41b308703778ae4746925c5d48",
+  "sha256": "c3594a0f93d5992e02f9eb671392fb2e5021b3fa4f902417886966d1e4f64e1e",
+  "n_frames": 1000,
+  "molecule": "ethanol",
+  "citation": "Christensen and von Lilienfeld, Machine Learning: Science and Technology 1, 045018 (2020), doi:10.1088/2632-2153/abba6f",
+  "source_units": {"coordinates":"angstrom","energy":"kcal/mol","forces":"kcal/mol/angstrom"},
+  "reference": "revised DFT values (energies, forces)",
+  "candidate": "corresponding original MD17 DFT values (old_energies, old_forces)"
+}

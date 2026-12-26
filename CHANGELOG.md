@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+- Benchmark 1,000 actual rMD17 ethanol test-split configurations and 27,000 force components against original/revised DFT values.
+- Record raw and first-frame-aligned energy metrics, force tail statistics, frame-level tolerance verdicts and checksum provenance.
+- Exercise 4,000 exact-reference/controlled error challenges using the existing MLFF auditor.
+- Add bounded local QCSchema v1 gradient-to-ASE adapter, checked against fixtures and fresh PySCF water gradient; public QCArchive records not retrieved.
+- Update CLI, Streamlit demo, release notes and reproducibility guide.
+
 ## 0.5.0
 
 - Add independent NIST experimental geometry reference manifest and eight fresh PySCF RHF/MP2 minima.

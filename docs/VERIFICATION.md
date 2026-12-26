@@ -16,3 +16,12 @@ Python 3.12.16, PySCF 2.15.1, cclib 1.8.1, ASE 3.30.0, pytest 9.2.0, RDKit 2026.
 - 76 automated tests passed (one dependency deprecation warning); 37-case synthetic regression benchmark rerun successfully.
 - Dataset retrieval tested with a mocked HTTP transport; live CLI download not exercised in this restricted workspace. Raw cclib logs excluded from Git.
 - Existing cross-engine pilot retained, not independently rerun as part of the v0.4 batch.
+
+## v0.6.0 verification
+
+- Full local test suite: 98 passed, including actual cached rMD17 data and a freshly calculated PySCF gradient. A generic third-party pytest deprecation warning was observed.
+- Original synthetic regression runner: verdict accuracy, candidate-group accuracy, failure detection recall all 1.0.
+- Real rMD17 CLI rerun exactly reproduced the recorded JSON on the verification environment.
+- Actual 1,000-frame rMD17 NPZ conversion to ASE extended XYZ succeeded; a self-pair audit returned zero error for all 27,000 force components (a unit/round-trip control, not independent model validation).
+- The QCArchive public API connection failed; local QCSchema adapter verified using synthetic fixtures and fresh PySCF output.
+- CI can execute the deterministic tests without external datasets; the real-data test explicitly skips if the pinned archive is not cached. To exercise it, run the documented rMD17 fetch and benchmark command first.
