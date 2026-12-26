@@ -75,3 +75,15 @@ with st.expander("Real cross-engine pilot (ORCA vs PySCF)"):
                    "PySCF (Eh)":c["data"]["candidate"]["energy_hartree"],
                    "Absolute error (kcal/mol)":c["audit"]["findings"][0]["evidence"]["absolute_error_kcal_mol"],
                    "Verdict":c["audit"]["verdict"]} for c in pilot["cases"]],hide_index=True)
+
+
+with st.expander("Real cclib dataset integrity audit (v0.4)"):
+    dataset_path = Path(__file__).resolve().parent / "datasets" / "cclib_results.json"
+    if dataset_path.exists():
+        dataset = json.loads(dataset_path.read_text())
+        st.caption("Parser/integrity audit only; no independent recomputation claimed.")
+        st.write(dataset["verdict_counts"])
+        st.dataframe([{"Case":c["id"],"Package":c["record"]["package"] if c["record"] else "unknown",
+                      "Verdict":c["audit"]["verdict"],"Findings requiring attention":", ".join(
+                      f["code"] for f in c["audit"]["findings"] if f["status"]!="pass")}
+                      for c in dataset["cases"]],hide_index=True)

@@ -8,3 +8,7 @@ dist/
 .env
 .streamlit/secrets.toml
 .DS_Store
+
+# Raw third-party data and local caches
+reference_cache/
+datasets/reference_cache/

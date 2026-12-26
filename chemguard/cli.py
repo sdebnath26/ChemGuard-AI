@@ -28,11 +28,24 @@ def main(argv=None):
     p.add_argument("directory", type=Path)
     p.add_argument("--fetch", action="store_true", help="Download three hash-pinned public logs")
     p.add_argument("--output", type=Path)
+    p = sub.add_parser("dataset")
+    p.add_argument("manifest",type=Path)
+    p.add_argument("cache",type=Path)
+    p.add_argument("--fetch",action="store_true",help="Explicitly download pinned cclib-data blobs")
+    p.add_argument("--output",type=Path)
     p = sub.add_parser("benchmark")
     p.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "extxyz":
+        if args.command == "dataset":
+            from .dataset import run_dataset,fetch_manifest_logs
+            if args.fetch:
+                fetch_manifest_logs(args.manifest,args.cache)
+            result=run_dataset(args.manifest,args.cache)
+            code=1 if result["verdict_counts"]["fail"] else 2 if result["verdict_counts"]["review"] else 0
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "extxyz":
             from .asepairs import audit_extxyz
             result=audit_extxyz(args.reference,args.candidate,energy_threshold=args.energy_threshold,force_threshold=args.force_threshold,same_energy_reference=args.same_energy_reference)
             code={"pass":0,"fail":1,"review":2}[result["verdict"]]

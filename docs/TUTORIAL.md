@@ -223,3 +223,14 @@ Expected answers: invalid SMILES fails sanitization; false convergence fails the
 ChemGuard-AI is a transparent scientific quality-control prototype. Use it to inspect evidence, detect specific inconsistencies, compare compatible calculations, and document what was checked, not to replace scientific judgment or independently certify safety.
 
 More details: [Input schemas](INPUTS.md) · [Limitations](LIMITATIONS.md) · [Evaluation design](EVALUATION.md).
+
+## New in v0.4: audit a real multi-engine dataset
+
+Run the [dataset workflow](DATASETS.md) to obtain and check 11 real public cclib regression logs from ORCA, Gaussian, GAMESS and NWChem:
+
+```bash
+python -m pip install -e ".[science]"
+chemguard dataset datasets/cclib_manifest.json reference_cache/cclib --fetch --output my_dataset_report.json
+```
+
+The manifest pins source hashes. The cache is local and excluded from Git. Examine the report's per-record findings: 6 pass, 4 review, and 1 fail in the cclib 1.8.1 pilot. A nonzero exit is expected for this dataset. The reported NWChem spin inconsistency is a parsed-metadata issue to investigate, not evidence the original calculation failed. This pipeline is a real-data integrity audit; the three-case v0.3 cross-engine experiment is still the independent numerical validation.

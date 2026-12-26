@@ -19,3 +19,7 @@ Review expects a JSON array of candidates representing alternatives for the same
 
 ## v0.3 cross-engine reference
 `kind: reference` data contains `reference`, `candidate`, positive finite `tolerance_hartree`. Each record carries finite energy_hartree, engine, source_id, converged=true, method, basis, charge, multiplicity, frozen_core_electrons, geometry_sha256 (lowercase 64 hex characters), energy_kind and environment. Metadata match is required and same-engine/same-source cases receive REVIEW. Metadata for user supplied records is self-attested. For the actual public pilot, original log blobs are verified, metadata parsed with cclib and PySCF recomputes the energy.
+
+
+## v0.4 dataset manifest
+See [DATASETS.md](DATASETS.md) and [the manifest](../datasets/cclib_manifest.json). Version 1 requires source_repository=https://github.com/cclib/cclib-data and cases containing id, filename, source_path, git_blob_sha, source_size, expected_package and calculation_type; stationary_point is optional. The dataset command returns per-source digest, parser-reported summary and integrity verdict. It does not accept arbitrary remote URLs or run calculations.

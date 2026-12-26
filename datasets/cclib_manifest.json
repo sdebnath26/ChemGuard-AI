@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/cclib/cclib-data",
+  "scope": "Curated public regression logs; no raw third-party logs included.",
+  "cases": [
+    {
+      "id": "orca-water-mp2",
+      "filename": "orca-water-mp2.out",
+      "source_path": "ORCA/ORCA4.2/water_mp2.out",
+      "git_blob_sha": "1a88baa98b3699a6270c32e616ffac143f276be0",
+      "source_size": 27645,
+      "expected_package": "ORCA",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "orca-water-ccsd",
+      "filename": "orca-water-ccsd.out",
+      "source_path": "ORCA/ORCA4.2/water_ccsd.out",
+      "git_blob_sha": "9854f8328232f27e14bd601f550c2ce11772abfe",
+      "source_size": 36718,
+      "expected_package": "ORCA",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "orca-water-ccsdt",
+      "filename": "orca-water-ccsdt.out",
+      "source_path": "ORCA/ORCA4.2/water_ccsd_t.out",
+      "git_blob_sha": "47b88b50bcf953b21b1bd0c5d2c55c5d0c4772e2",
+      "source_size": 37637,
+      "expected_package": "ORCA",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "gaussian09-water",
+      "filename": "gaussian09-water.log",
+      "source_path": "Gaussian/Gaussian09/water_gaussian.inp.log",
+      "git_blob_sha": "bcd79173cf30dff9bdc43ae0fac84cceeb0e17d1",
+      "source_size": 28092,
+      "expected_package": "Gaussian",
+      "calculation_type": "unknown"
+    },
+    {
+      "id": "gaussian09-benzene-freq",
+      "filename": "gaussian09-benzene-freq.log",
+      "source_path": "Gaussian/Gaussian09/benzene_freq.log",
+      "git_blob_sha": "e16380e65894cfaa355d98f22d2d5609d80fc575",
+      "source_size": 64353,
+      "expected_package": "Gaussian",
+      "calculation_type": "frequency"
+    },
+    {
+      "id": "gaussian16-water-opt-freq",
+      "filename": "gaussian16-water-opt-freq.out",
+      "source_path": "Gaussian/Gaussian16/water_neutral_nbo_opt_freq.out",
+      "git_blob_sha": "54263029009a9f85191fb07e2a3b77b52b1fb01d",
+      "source_size": 92872,
+      "expected_package": "Gaussian",
+      "calculation_type": "optimization_frequency"
+    },
+    {
+      "id": "gaussian16-water-cation-opt",
+      "filename": "gaussian16-water-cation-opt.out",
+      "source_path": "Gaussian/Gaussian16/water_cation_nbo_opt.out",
+      "git_blob_sha": "b9fb645b2e87e8d675d806d8f43ec6f74cbfe92b",
+      "source_size": 86081,
+      "expected_package": "Gaussian",
+      "calculation_type": "optimization"
+    },
+    {
+      "id": "gamess-water-mp2",
+      "filename": "gamess-water-mp2.out",
+      "source_path": "GAMESS/GAMESS-US2014/water_mp2.out",
+      "git_blob_sha": "b907821f2289e4817b36b107ca3ca4d1708da404",
+      "source_size": 28874,
+      "expected_package": "GAMESS",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "gamess-water-ccsdt",
+      "filename": "gamess-water-ccsdt.out",
+      "source_path": "GAMESS/GAMESS-US2014/water_ccsd(t).out",
+      "git_blob_sha": "e5212a89a6c23faf73bbe19791ebf232169ace39",
+      "source_size": 38841,
+      "expected_package": "GAMESS",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "nwchem-hydrogen-rohf",
+      "filename": "nwchem-hydrogen-rohf.out",
+      "source_path": "NWChem/NWChem6.0/hydrogen_atom_ROHF_cc-pVDZ.out",
+      "git_blob_sha": "80db01c4426dd1f361637d93df2ee62b052d28e7",
+      "source_size": 14502,
+      "expected_package": "NWChem",
+      "calculation_type": "single_point"
+    },
+    {
+      "id": "nwchem-hydrogen-uhf",
+      "filename": "nwchem-hydrogen-uhf.out",
+      "source_path": "NWChem/NWChem6.0/hydrogen_atom_UHF_cc-pVDZ.out",
+      "git_blob_sha": "a52284884f86846d6f03e460446cc640296b10bc",
+      "source_size": 17469,
+      "expected_package": "NWChem",
+      "calculation_type": "single_point"
+    }
+  ]
+}

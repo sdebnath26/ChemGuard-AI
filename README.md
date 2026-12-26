@@ -1,4 +1,4 @@
-# ChemGuard-AI v0.3.0
+# ChemGuard-AI v0.4.0
 
 **A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
 
@@ -14,6 +14,19 @@ flowchart LR
     F --> G[Next supplied candidate or human review]
     G --> B
 ```
+
+## v0.4: real cclib dataset intake and integrity auditing
+
+The new dataset pipeline ingests hash-pinned public computational chemistry logs from ORCA, Gaussian, GAMESS and NWChem. It preserves parser-reported method, basis, charge, multiplicity, geometry, distinct energy arrays, frequencies and gradient summaries, and emits a traceable per-file audit.
+
+The curated [manifest](datasets/cclib_manifest.json) references 11 genuine external logs. [Results](datasets/cclib_results.json) from cclib 1.8.1: 11/11 parsed, 6 pass, 4 review, 1 fail. The failure is a parsed-metadata inconsistency, not proof of an invalid calculation. This is an integrity audit, not independent recomputation or an accuracy benchmark.
+
+```bash
+python -m pip install -e ".[dev,science]"
+chemguard dataset datasets/cclib_manifest.json reference_cache/cclib --fetch --output my_dataset_report.json
+```
+
+A nonzero exit is expected when a case fails or needs review; the report still contains all cases. Raw third-party logs remain in the gitignored local cache. The [dataset tutorial and limitations](docs/DATASETS.md) show how to extend the manifest.
 
 ## v0.3: independently reproduced electronic-structure data
 

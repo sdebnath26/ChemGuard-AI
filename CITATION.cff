@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this prototype, cite the repository and its architectural inspiration."
 title: "ChemGuard-AI: A feedback-guided computational chemistry validation harness"
-version: 0.3.0
+version: 0.4.0
 type: software
 authors:
   - name: "ChemGuard-AI contributors"

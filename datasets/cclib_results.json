@@ -1,0 +1,1425 @@
+{
+  "scope": "Real public regression logs; parser/integrity audit only, not independent recomputation or model accuracy.",
+  "cclib_version": "1.8.1",
+  "n_cases": 11,
+  "n_parsed": 11,
+  "verdict_counts": {
+    "pass": 6,
+    "fail": 1,
+    "review": 4
+  },
+  "package_counts": {
+    "ORCA": 3,
+    "Gaussian": 4,
+    "GAMESS": 2,
+    "NWChem": 2
+  },
+  "cases": [
+    {
+      "id": "orca-water-mp2",
+      "record": {
+        "id": "orca-water-mp2",
+        "source": {
+          "source_path": "ORCA/ORCA4.2/water_mp2.out",
+          "git_blob_sha": "1a88baa98b3699a6270c32e616ffac143f276be0",
+          "sha256": "666f71fd4c04d73ac1872934382979e5a230aab18365fa28415ddf65b5293061",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/1a88baa98b3699a6270c32e616ffac143f276be0"
+        },
+        "expected_package": "ORCA",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "ORCA",
+        "package_version": "4.2.0",
+        "methods": [
+          "HF",
+          "MP2"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2039.8626795593073
+          },
+          "mpenergies": {
+            "unit": "eV",
+            "shape": [
+              1,
+              1
+            ],
+            "last": [
+              -2040.836839361641
+            ]
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies",
+                "mpenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "orca-water-ccsd",
+      "record": {
+        "id": "orca-water-ccsd",
+        "source": {
+          "source_path": "ORCA/ORCA4.2/water_ccsd.out",
+          "git_blob_sha": "9854f8328232f27e14bd601f550c2ce11772abfe",
+          "sha256": "cc9822c99ee2c379e0a1e7bd29d3ea842829c236dae6156e395cbf6db84d9fa3",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/9854f8328232f27e14bd601f550c2ce11772abfe"
+        },
+        "expected_package": "ORCA",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "ORCA",
+        "package_version": "4.2.0",
+        "methods": [
+          "HF",
+          "CCSD"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2039.8626795593073
+          },
+          "mpenergies": {
+            "unit": "eV",
+            "shape": [
+              1,
+              1
+            ],
+            "last": [
+              -0.9741710950586715
+            ]
+          },
+          "ccenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2041.2209008502368
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies",
+                "mpenergies",
+                "ccenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "orca-water-ccsdt",
+      "record": {
+        "id": "orca-water-ccsdt",
+        "source": {
+          "source_path": "ORCA/ORCA4.2/water_ccsd_t.out",
+          "git_blob_sha": "47b88b50bcf953b21b1bd0c5d2c55c5d0c4772e2",
+          "sha256": "d00098676de9addc7564783ecae3ef9909df45dc6927cadd9321fb0768d78ec4",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/47b88b50bcf953b21b1bd0c5d2c55c5d0c4772e2"
+        },
+        "expected_package": "ORCA",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "ORCA",
+        "package_version": "4.2.0",
+        "methods": [
+          "HF",
+          "CCSD",
+          "CCSD(T)"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2039.8626795593073
+          },
+          "mpenergies": {
+            "unit": "eV",
+            "shape": [
+              1,
+              1
+            ],
+            "last": [
+              -0.9741710950586715
+            ]
+          },
+          "ccenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2041.2227647212671
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies",
+                "mpenergies",
+                "ccenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaussian09-water",
+      "record": {
+        "id": "gaussian09-water",
+        "source": {
+          "source_path": "Gaussian/Gaussian09/water_gaussian.inp.log",
+          "git_blob_sha": "bcd79173cf30dff9bdc43ae0fac84cceeb0e17d1",
+          "sha256": "b53efef3938561ea060a2b218beb46650fff5fc085c758359a941717952fd850",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/bcd79173cf30dff9bdc43ae0fac84cceeb0e17d1"
+        },
+        "expected_package": "Gaussian",
+        "calculation_type": "unknown",
+        "stationary_point": null,
+        "package": "Gaussian",
+        "package_version": "2009+A.02",
+        "methods": [],
+        "basis": "CC-pVDZ",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          1,
+          8,
+          1
+        ],
+        "geometry_sha256": "b7358968a3b08dbacb36ff3b78362059afa36b76069d3baec41eb160ddbbb162",
+        "n_geometries": 1,
+        "energies": {},
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "review",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "review",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": []
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "review",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaussian09-benzene-freq",
+      "record": {
+        "id": "gaussian09-benzene-freq",
+        "source": {
+          "source_path": "Gaussian/Gaussian09/benzene_freq.log",
+          "git_blob_sha": "e16380e65894cfaa355d98f22d2d5609d80fc575",
+          "sha256": "20a447187aea91b7dcd00983a1cdfe6957a9ae600092f07ddcd2fd1af290d923",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/e16380e65894cfaa355d98f22d2d5609d80fc575"
+        },
+        "expected_package": "Gaussian",
+        "calculation_type": "frequency",
+        "stationary_point": null,
+        "package": "Gaussian",
+        "package_version": "2009+C.01",
+        "methods": [
+          "DFT"
+        ],
+        "basis": "VSTO-6G",
+        "normal_termination": true,
+        "optimization_done": true,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "geometry_sha256": "8dd9ac2578ed231f72b6a651810d9a740b326590fea271d3f1ea677d96d60774",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": 0.9511120212095102
+          }
+        },
+        "frequencies_cm1": [
+          370.7936,
+          370.7987,
+          618.0103,
+          647.7864,
+          647.7895,
+          744.1046,
+          891.2303,
+          891.2439,
+          989.3457,
+          989.356,
+          1011.9492,
+          1028.1894,
+          1145.8312,
+          1145.8472,
+          1178.7041,
+          1221.647,
+          1221.6522,
+          1276.2049,
+          1328.3798,
+          1366.6677,
+          1579.0362,
+          1579.0444,
+          1767.5723,
+          1767.5887,
+          3183.7401,
+          3186.7932,
+          3186.8212,
+          3194.5388,
+          3194.5679,
+          3205.1325
+        ],
+        "gradients": {
+          "unit": "parser_native_unverified",
+          "shape": [
+            1,
+            12,
+            3
+          ],
+          "last_max_abs": 1.7427618408544063e-05
+        },
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "review",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 42,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.frequency",
+            "status": "review",
+            "message": "Frequencies present; no independent stationary-point label supplied.",
+            "feedback": "",
+            "evidence": {
+              "n_modes": 30,
+              "substantial_negative": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaussian16-water-opt-freq",
+      "record": {
+        "id": "gaussian16-water-opt-freq",
+        "source": {
+          "source_path": "Gaussian/Gaussian16/water_neutral_nbo_opt_freq.out",
+          "git_blob_sha": "54263029009a9f85191fb07e2a3b77b52b1fb01d",
+          "sha256": "9493d24655fb261a2c945d292ad517567f3024996594a25f678199df74017519",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/54263029009a9f85191fb07e2a3b77b52b1fb01d"
+        },
+        "expected_package": "Gaussian",
+        "calculation_type": "optimization_frequency",
+        "stationary_point": null,
+        "package": "Gaussian",
+        "package_version": "2016+A.03",
+        "methods": [
+          "HF"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": true,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "1a32536dd70bfdfe99259e9c4361b19f4e61630be85a5f11066e556772f08f30",
+        "n_geometries": 5,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              5
+            ],
+            "last": -2039.9260026455563
+          }
+        },
+        "frequencies_cm1": [
+          2169.7613,
+          4141.3837,
+          4392.5759
+        ],
+        "gradients": {
+          "unit": "parser_native_unverified",
+          "shape": [
+            5,
+            3,
+            3
+          ],
+          "last_max_abs": 0.0002089391394757165
+        },
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "review",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 5
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.optimization",
+            "status": "pass",
+            "message": "Parser-reported optimization completion.",
+            "feedback": "",
+            "evidence": {
+              "reported_done": true
+            }
+          },
+          {
+            "code": "dataset.frequency",
+            "status": "review",
+            "message": "Frequencies present; no independent stationary-point label supplied.",
+            "feedback": "",
+            "evidence": {
+              "n_modes": 3,
+              "substantial_negative": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gaussian16-water-cation-opt",
+      "record": {
+        "id": "gaussian16-water-cation-opt",
+        "source": {
+          "source_path": "Gaussian/Gaussian16/water_cation_nbo_opt.out",
+          "git_blob_sha": "b9fb645b2e87e8d675d806d8f43ec6f74cbfe92b",
+          "sha256": "660375668f311f1995ab8efdc520af95018c6ee85a5858bfecdb02c3e72031bb",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/b9fb645b2e87e8d675d806d8f43ec6f74cbfe92b"
+        },
+        "expected_package": "Gaussian",
+        "calculation_type": "optimization",
+        "stationary_point": null,
+        "package": "Gaussian",
+        "package_version": "2016+A.03",
+        "methods": [
+          "DFT"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": true,
+        "charge": 1,
+        "multiplicity": 2,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "a76a43763cf188a910458f9badee105ed3b7ee7d65e1d7e8fb1b09f1ef398db3",
+        "n_geometries": 4,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              4
+            ],
+            "last": -2031.867134480104
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": {
+          "unit": "parser_native_unverified",
+          "shape": [
+            4,
+            3,
+            3
+          ],
+          "last_max_abs": 6.118016017331474e-06
+        },
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 4
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 9,
+              "multiplicity": 2
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.optimization",
+            "status": "pass",
+            "message": "Parser-reported optimization completion.",
+            "feedback": "",
+            "evidence": {
+              "reported_done": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gamess-water-mp2",
+      "record": {
+        "id": "gamess-water-mp2",
+        "source": {
+          "source_path": "GAMESS/GAMESS-US2014/water_mp2.out",
+          "git_blob_sha": "b907821f2289e4817b36b107ca3ca4d1708da404",
+          "sha256": "bf20b74969f346630f433660a73ac7640110c2919b1fb57616b6aa65da46e2e7",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/b907821f2289e4817b36b107ca3ca4d1708da404"
+        },
+        "expected_package": "GAMESS",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "GAMESS",
+        "package_version": "2014.r1",
+        "methods": [
+          "RHF",
+          "MP2"
+        ],
+        "basis": "STO-3G",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "da7b749b9d0a4b1989061b27d32f8f2b35fd71840f405c9630dae4ca960a9634",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2039.883215787519
+          },
+          "mpenergies": {
+            "unit": "eV",
+            "shape": [
+              1,
+              1
+            ],
+            "last": [
+              -2040.9159783225796
+            ]
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies",
+                "mpenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "gamess-water-ccsdt",
+      "record": {
+        "id": "gamess-water-ccsdt",
+        "source": {
+          "source_path": "GAMESS/GAMESS-US2014/water_ccsd(t).out",
+          "git_blob_sha": "e5212a89a6c23faf73bbe19791ebf232169ace39",
+          "sha256": "1b1544faee6a65dd83523c9bb0bc4569921deecc3effdca8d9beefcf679ebecf",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/e5212a89a6c23faf73bbe19791ebf232169ace39"
+        },
+        "expected_package": "GAMESS",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "GAMESS",
+        "package_version": "2014.r1",
+        "methods": [
+          "RHF",
+          "CCSD",
+          "CCSD[T]",
+          "CCSD(T)"
+        ],
+        "basis": "6-31G**",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 1,
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "geometry_sha256": "da7b749b9d0a4b1989061b27d32f8f2b35fd71840f405c9630dae4ca960a9634",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2068.5866719954015
+          },
+          "mpenergies": {
+            "unit": "eV",
+            "shape": [
+              1,
+              1
+            ],
+            "last": [
+              -2073.998050630061
+            ]
+          },
+          "ccenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -2074.321306322264
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "pass",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 10,
+              "multiplicity": 1
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies",
+                "mpenergies",
+                "ccenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "nwchem-hydrogen-rohf",
+      "record": {
+        "id": "nwchem-hydrogen-rohf",
+        "source": {
+          "source_path": "NWChem/NWChem6.0/hydrogen_atom_ROHF_cc-pVDZ.out",
+          "git_blob_sha": "80db01c4426dd1f361637d93df2ee62b052d28e7",
+          "sha256": "e34a181f8f6ad1757466f0d5ffc9442b980741a9c661ab8c46b5e6632abb73fd",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/80db01c4426dd1f361637d93df2ee62b052d28e7"
+        },
+        "expected_package": "NWChem",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "NWChem",
+        "package_version": "6.0",
+        "methods": [
+          "HF"
+        ],
+        "basis": "cc-pvdz",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": 3,
+        "atomic_numbers": [
+          1
+        ],
+        "geometry_sha256": "dfda3c9056cec8678ddf73465ec285016257f796d95aa94c27b1d670b88e6cd5",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -13.586056882610858
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "fail",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "fail",
+            "message": "All-electron count/multiplicity parity; inspect parser output for ECP or unusual states.",
+            "feedback": "",
+            "evidence": {
+              "electron_count": 1,
+              "multiplicity": 3
+            }
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "nwchem-hydrogen-uhf",
+      "record": {
+        "id": "nwchem-hydrogen-uhf",
+        "source": {
+          "source_path": "NWChem/NWChem6.0/hydrogen_atom_UHF_cc-pVDZ.out",
+          "git_blob_sha": "a52284884f86846d6f03e460446cc640296b10bc",
+          "sha256": "410dc1f0c2484d017c3262551e984855cdd24949cc4f5047f876230cdd68a00a",
+          "url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/a52284884f86846d6f03e460446cc640296b10bc"
+        },
+        "expected_package": "NWChem",
+        "calculation_type": "single_point",
+        "stationary_point": null,
+        "package": "NWChem",
+        "package_version": "6.0",
+        "methods": [
+          "HF"
+        ],
+        "basis": "cc-pvdz",
+        "normal_termination": true,
+        "optimization_done": null,
+        "charge": 0,
+        "multiplicity": null,
+        "atomic_numbers": [
+          1
+        ],
+        "geometry_sha256": "dfda3c9056cec8678ddf73465ec285016257f796d95aa94c27b1d670b88e6cd5",
+        "n_geometries": 1,
+        "energies": {
+          "scfenergies": {
+            "unit": "eV",
+            "shape": [
+              1
+            ],
+            "last": -13.586056882610858
+          }
+        },
+        "frequencies_cm1": null,
+        "gradients": null,
+        "parse_issues": []
+      },
+      "audit": {
+        "kind": "dataset_integrity",
+        "verdict": "review",
+        "findings": [
+          {
+            "code": "dataset.package",
+            "status": "pass",
+            "message": "Parser package matches manifest.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.termination",
+            "status": "pass",
+            "message": "Parser-reported termination (not independent SCF convergence).",
+            "feedback": "",
+            "evidence": {
+              "reported_success": true
+            }
+          },
+          {
+            "code": "dataset.arrays",
+            "status": "pass",
+            "message": "Reported array shapes and finite values checked.",
+            "feedback": "",
+            "evidence": {
+              "issues": []
+            }
+          },
+          {
+            "code": "dataset.geometry",
+            "status": "pass",
+            "message": "Final reported geometry digest.",
+            "feedback": "",
+            "evidence": {
+              "n_geometries": 1
+            }
+          },
+          {
+            "code": "dataset.spin",
+            "status": "review",
+            "message": "Charge, multiplicity or atom identities missing.",
+            "feedback": "",
+            "evidence": {}
+          },
+          {
+            "code": "dataset.energy",
+            "status": "pass",
+            "message": "Distinct parser-reported SCF, MP and CC energy arrays; not interchangeable.",
+            "feedback": "",
+            "evidence": {
+              "available": [
+                "scfenergies"
+              ]
+            }
+          },
+          {
+            "code": "dataset.method",
+            "status": "pass",
+            "message": "Method and basis metadata availability.",
+            "feedback": "",
+            "evidence": {}
+          }
+        ]
+      }
+    }
+  ]
+}

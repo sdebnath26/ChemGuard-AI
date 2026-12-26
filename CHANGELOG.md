@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Add cclib dataset manifest, hash-pinned retrieval, normalization and batch integrity audits across ORCA, Gaussian, GAMESS and NWChem.
+- Publish derived results for 11 real public regression logs; raw third-party logs stay local.
+- Preserve missing metadata and flag parsed charge/multiplicity inconsistencies.
+- Add CLI dataset command, Streamlit summary, documentation and regression tests.
+
 ## 0.3.0
 
 - Recomputed three genuine ORCA water energies using PySCF; hash-pinned source logs and cclib cross-check.
