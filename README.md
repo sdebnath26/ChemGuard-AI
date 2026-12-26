@@ -1,0 +1,133 @@
+# ChemGuard-AI v0.3.0
+
+**A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
+
+ChemGuard-AI routes normalized structured data to deterministic chemistry checks and records evidence and diagnostic feedback. It is an original, offline-first prototype inspired by the harness architecture in ReTRACE, not an implementation of ReTRACE's retrosynthesis engine.
+
+```mermaid
+flowchart LR
+    A[Structured candidate] --> B[Allowlisted action gate]
+    B --> C[Deterministic validators]
+    C --> D[Findings and admission gate]
+    D -->|pass| E[Audit report]
+    D -->|fail or review| F[Diagnostic feedback]
+    F --> G[Next supplied candidate or human review]
+    G --> B
+```
+
+## v0.3: independently reproduced electronic-structure data
+
+Three genuine ORCA 4.2 water calculation outputs from the public cclib-data archive were checked against cclib's method-specific correlated energies, then recomputed using PySCF 2.15.1 with the same geometry, STO-3G basis, charge, multiplicity and two frozen core electrons. All three cross-engine differences passed the exploratory 1e-5 Hartree tolerance. See [the numerical report and provenance](docs/REAL_VALIDATION.md). This is an independent engine consistency pilot, not a held-out chemical accuracy or model-performance benchmark.
+
+The package also verifies paired ASE extended XYZ files (matching frame IDs, atoms, positions, cells and PBC before comparing energy and force arrays). Three genuine RHF analytic-vs-finite-difference force comparisons are included; these are not MLFF predictions.
+
+```bash
+python -m pip install -e ".[dev,science]"
+# Explicit network opt-in: retrieve hash-pinned logs into a local directory.
+chemguard independent reference_cache --fetch --output my_independent_results.json
+# Or use the reference cache without network access:
+chemguard independent reference_cache
+chemguard force-pilot my_force_pilot
+chemguard extxyz examples/real_force_pilot/water_fd_reference.extxyz examples/real_force_pilot/water_analytic_candidate.extxyz --energy-threshold 1e-7 --force-threshold 1e-3 --same-energy-reference
+```
+
+## Quick start
+
+Python 3.10–3.12 is targeted. From the repository root:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate  # macOS/Linux
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m pytest
+chemguard benchmark
+python -m streamlit run app.py
+```
+
+The default workflow needs no API key, LLM, external chemistry database, or GPU. The optional API selection adapter is explicitly opt-in.
+
+## Command line
+
+```bash
+chemguard audit examples/quantum.json
+chemguard audit examples/reaction.json
+chemguard review examples/candidates.json
+chemguard orca examples/orca_synthetic.out --stationary-point minimum
+chemguard audit examples/mlff.json
+chemguard audit examples/claims.json
+chemguard feedback examples/candidates.json
+chemguard benchmark --output benchmark_results.json
+```
+
+Audit exit status: 0 = pass, 1 = fail, 2 = needs review, 3 = malformed file/error. Review returns 0 only when a candidate passes. Benchmark returns nonzero if verdict or candidate-group accuracy is not perfect. Reports are JSON.
+
+Python API:
+
+```python
+from chemguard import audit
+
+report = audit({"kind": "molecule", "data": {"smiles": "CCO"}})
+print(report.to_dict())
+```
+
+## What is checked?
+
+| Tool | Evidence | Boundaries |
+| --- | --- | --- |
+| Molecule | RDKit sanitization, canonical SMILES, formula and formal charge | Does not prove identity, stability, or feasibility |
+| Reaction | Element/isotope inventories including hydrogens, coefficient-weighted formal charge | Only the supplied equation; no missing species or synthesis routes are generated |
+| Quantum | Convergence flag, finite energy and units, multiplicity and spin expectation, imaginary-frequency count | Normalized user-provided metadata; no electronic-structure calculation or TS connectivity proof |
+| ORCA output | Conservative single-job parsing, SHA-256 and source line numbers | Synthetic examples only; not a general ORCA format parser |
+| MLFF validation | Per-atom energy and Cartesian force MAE/RMSE against paired reference values | Caller attests identical geometry, order and reference states; no model training |
+| Cross-engine reference | Method/basis/geometry/charge/spin/frozen-core alignment and total-energy agreement | Generic records depend on honest metadata; curated water pilot verifies log hashes and recomputes |
+| ASE paired files | Explicit frame ID, atom order, geometry, cell and PBC matching; energy/force MAE and RMSE | Same energy convention must be attested; no model training or inference |
+| Structured claims | Compare structured asserted values with freshly calculated audit evidence | Cannot evaluate arbitrary prose or establish independent scientific truth |
+| Thermodynamics | Consistency of ΔG = ΔH − TΔS in declared units and common reference | Does not establish underlying free energies or their uncertainty |
+| Safety disposition | Agreement with independently supplied abstract labels | Not a safety classifier; no hazardous prompts, threat procedures, or operational guidance |
+
+Every finding is pass, fail or review. Any failure blocks admission, and any unresolved review also blocks admission. Passing means only that the implemented checks passed. Candidate review traverses at most five supplied alternatives by default and stops on first pass. The core never executes arbitrary commands or contacts the network. The optional coordinator selects among supplied IDs, never generates new chemistry or overrides the admission gate.
+
+See [input schemas](docs/INPUTS.md) and [limitations](docs/LIMITATIONS.md).
+
+## Optional LLM coordinator
+
+The default selector simply examines supplied candidates in order. A provider-neutral Python callable or the optional OpenAI Responses API adapter may choose the next candidate from the remaining IDs using prior diagnostic codes. The model receives no raw chemistry, ORCA data, paths, or arbitrary text. It does not see candidate attributes and cannot scientifically rank unseen candidates; this deliberately narrow interface is a policy integration demonstration, not a chemistry reasoning agent. Model output must be an exact JSON object containing one integer ID. Invalid actions or exceptions stop the loop, and deterministic findings control admission.
+
+```bash
+python -m pip install -e ".[llm]"
+# Set OPENAI_API_KEY securely in your shell; never commit it.
+# Set CHEMGUARD_MODEL to an API model you have access to.
+chemguard feedback examples/candidates.json --model "$CHEMGUARD_MODEL"
+```
+
+The API path was tested with a mock client, not live credentials. An explicit API invocation transmits abstract IDs and finding codes and may incur charges. Model choice is yours, not hard-coded. The Responses API integration follows the [official SDK guide](https://developers.openai.com/api/docs/libraries).
+
+## Benchmark
+
+Run the bundled hand-written regression cases and candidate groups. They cover valid and invalid structures, conservation, missing provenance, low-frequency artifacts, numerical consistency, and abstract safety labels. Metrics include verdict accuracy, failure detection recall, valid-pass rate, and ranked-candidate selection accuracy. The dataset is small, synthetic, and designed against the rules; results are **not** evidence of real-world accuracy or an LLM performance improvement. See [evaluation design](docs/EVALUATION.md).
+
+## Research direction
+
+Future work: expand independently reproduced calculations beyond one water geometry and STO-3G, evaluate held-out battery-electrolyte reference trajectories with user-supplied MLFF predictions, establish expert-reviewed thresholds and evaluate the LLM adapter on an independently labeled task set. For battery electrolyte studies, normalization of cluster composition, charge, spin and reference state is particularly important.
+
+## Attribution
+
+- Xie, J.; Zhang, Y.; Yi, Q.; Wang, J.; Dong, H. *ReTRACE: Feedback-Guided LLM Agent in a Chemistry Harness for Retrosynthesis Planning*. arXiv:2610.24744v2. [Preprint](https://arxiv.org/abs/2610.24744). Architectural inspiration: deterministic gates, feedback, candidate memory and auditing. No source code, dataset or trained model copied.
+- RDKit: Open-source cheminformatics, [https://www.rdkit.org/](https://www.rdkit.org/).
+
+See [CITATION.cff](CITATION.cff). MIT license; third-party dependencies have their own licenses.
+
+## Publish on GitHub
+
+Create an empty repository under your own account after reviewing the source and license. Then run from this directory:
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial ChemGuard-AI validation harness"
+git remote add origin https://github.com/YOUR_USERNAME/ChemGuard-AI.git
+git push -u origin main
+```
+
+Choose private visibility initially if desired. No repository is created by this package.
