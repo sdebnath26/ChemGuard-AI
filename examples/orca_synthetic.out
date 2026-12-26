@@ -1,0 +1,14 @@
+Synthetic fixture, not a measured or executed calculation.
+Multiplicity           Mult            .... 1
+**** THE SCF HAS CONVERGED IN 10 CYCLES ****
+FINAL SINGLE POINT ENERGY     -76.200000
+Expectation value of <S**2> : 0.000000
+VIBRATIONAL FREQUENCIES
+   0:       0.00 cm**-1
+   1:       0.00 cm**-1
+   2:       0.00 cm**-1
+   3:    1595.00 cm**-1
+   4:    3657.00 cm**-1
+   5:    3756.00 cm**-1
+NORMAL MODES
+****ORCA TERMINATED NORMALLY****

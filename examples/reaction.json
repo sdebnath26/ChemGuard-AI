@@ -1,0 +1,17 @@
+{
+  "kind": "reaction",
+  "data": {
+    "reactants": [
+      {
+        "smiles": "O",
+        "coefficient": 1
+      }
+    ],
+    "products": [
+      {
+        "smiles": "[OH-]",
+        "coefficient": 1
+      }
+    ]
+  }
+}

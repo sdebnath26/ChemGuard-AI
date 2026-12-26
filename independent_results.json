@@ -1,0 +1,257 @@
+{
+  "scope": "Three real external ORCA calculations on one water geometry compared to independent PySCF recomputation; not a held-out chemistry benchmark.",
+  "tolerance_hartree": 1e-05,
+  "cases": [
+    {
+      "id": "water_mp2.out",
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coordinates_angstrom": [
+        [
+          1.784914,
+          1.262422,
+          0.511985
+        ],
+        [
+          2.648237,
+          1.072929,
+          0.131631
+        ],
+        [
+          1.183168,
+          1.256816,
+          -0.238835
+        ]
+      ],
+      "data": {
+        "reference": {
+          "engine": "ORCA 4.2.0",
+          "source_id": "git:1a88baa98b3699a6270c32e616ffac143f276be0",
+          "source_url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/1a88baa98b3699a6270c32e616ffac143f276be0",
+          "source_sha256": "666f71fd4c04d73ac1872934382979e5a230aab18365fa28415ddf65b5293061",
+          "method": "MP2",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -74.999373813841,
+          "converged": true,
+          "cclib_version": "1.8.1",
+          "cclib_energy_hartree": -74.999373814,
+          "cclib_error_hartree": 1.5899104255368002e-10
+        },
+        "candidate": {
+          "engine": "PySCF 2.15.1",
+          "source_id": "pyscf:9c828cdbcfd11138b9f1727ee8df4e8a60290325883bcefd8d70cbe6cf24fb50",
+          "method": "MP2",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -74.99937466610237,
+          "converged": true,
+          "scf_energy_hartree": -74.96357424462876
+        },
+        "tolerance_hartree": 1e-05
+      },
+      "audit": {
+        "kind": "reference",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "reference.energy",
+            "status": "pass",
+            "message": "Aligned cross-engine total energy compared.",
+            "feedback": "",
+            "evidence": {
+              "reference_hartree": -74.999373813841,
+              "candidate_hartree": -74.99937466610237,
+              "signed_error_hartree": -8.522613654804445e-07,
+              "absolute_error_kcal_mol": 0.0005348020811631554,
+              "tolerance_hartree": 1e-05,
+              "reference_engine": "ORCA 4.2.0",
+              "candidate_engine": "PySCF 2.15.1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "water_ccsd.out",
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coordinates_angstrom": [
+        [
+          1.784914,
+          1.262422,
+          0.511985
+        ],
+        [
+          2.648237,
+          1.072929,
+          0.131631
+        ],
+        [
+          1.183168,
+          1.256816,
+          -0.238835
+        ]
+      ],
+      "data": {
+        "reference": {
+          "engine": "ORCA 4.2.0",
+          "source_id": "git:9854f8328232f27e14bd601f550c2ce11772abfe",
+          "source_url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/9854f8328232f27e14bd601f550c2ce11772abfe",
+          "source_sha256": "cc9822c99ee2c379e0a1e7bd29d3ea842829c236dae6156e395cbf6db84d9fa3",
+          "method": "CCSD",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -75.013487813642,
+          "converged": true,
+          "cclib_version": "1.8.1",
+          "cclib_energy_hartree": -75.013487814,
+          "cclib_error_hartree": 3.579998519853689e-10
+        },
+        "candidate": {
+          "engine": "PySCF 2.15.1",
+          "source_id": "pyscf:5fe8788db861d61eb5e363be2bfc5a3b07bd7f1e586e38b28f573c5765b5a77e",
+          "method": "CCSD",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -75.01348810261382,
+          "converged": true,
+          "scf_energy_hartree": -74.96357424462876
+        },
+        "tolerance_hartree": 1e-05
+      },
+      "audit": {
+        "kind": "reference",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "reference.energy",
+            "status": "pass",
+            "message": "Aligned cross-engine total energy compared.",
+            "feedback": "",
+            "evidence": {
+              "reference_hartree": -75.013487813642,
+              "candidate_hartree": -75.01348810261382,
+              "signed_error_hartree": -2.889718189180712e-07,
+              "absolute_error_kcal_mol": 0.00018133255409010212,
+              "tolerance_hartree": 1e-05,
+              "reference_engine": "ORCA 4.2.0",
+              "candidate_engine": "PySCF 2.15.1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "water_ccsd_t.out",
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coordinates_angstrom": [
+        [
+          1.784914,
+          1.262422,
+          0.511985
+        ],
+        [
+          2.648237,
+          1.072929,
+          0.131631
+        ],
+        [
+          1.183168,
+          1.256816,
+          -0.238835
+        ]
+      ],
+      "data": {
+        "reference": {
+          "engine": "ORCA 4.2.0",
+          "source_id": "git:47b88b50bcf953b21b1bd0c5d2c55c5d0c4772e2",
+          "source_url": "https://api.github.com/repos/cclib/cclib-data/git/blobs/47b88b50bcf953b21b1bd0c5d2c55c5d0c4772e2",
+          "source_sha256": "d00098676de9addc7564783ecae3ef9909df45dc6927cadd9321fb0768d78ec4",
+          "method": "CCSD(T)",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -75.013556309605,
+          "converged": true,
+          "cclib_version": "1.8.1",
+          "cclib_energy_hartree": -75.01355631,
+          "cclib_error_hartree": 3.950049176637549e-10
+        },
+        "candidate": {
+          "engine": "PySCF 2.15.1",
+          "source_id": "pyscf:6e57fae60d9f7e87352ff991207386d5c56ef1e7e80a4c50fa72331056d8acec",
+          "method": "CCSD(T)",
+          "basis": "STO-3G",
+          "charge": 0,
+          "multiplicity": 1,
+          "frozen_core_electrons": 2,
+          "geometry_sha256": "b926f46be03d3b68ec7922220283aa98893166561557e119bc0c44f4c6b01d0d",
+          "energy_kind": "total_electronic_plus_nuclear",
+          "environment": "gas_phase",
+          "energy_hartree": -75.01355656418431,
+          "converged": true,
+          "scf_energy_hartree": -74.96357424462876
+        },
+        "tolerance_hartree": 1e-05
+      },
+      "audit": {
+        "kind": "reference",
+        "verdict": "pass",
+        "findings": [
+          {
+            "code": "reference.energy",
+            "status": "pass",
+            "message": "Aligned cross-engine total energy compared.",
+            "feedback": "",
+            "evidence": {
+              "reference_hartree": -75.013556309605,
+              "candidate_hartree": -75.01355656418431,
+              "signed_error_hartree": -2.545793194030921e-07,
+              "absolute_error_kcal_mol": 0.0001597509348099123,
+              "tolerance_hartree": 1e-05,
+              "reference_engine": "ORCA 4.2.0",
+              "candidate_engine": "PySCF 2.15.1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 3,
+  "n_cases": 3
+}

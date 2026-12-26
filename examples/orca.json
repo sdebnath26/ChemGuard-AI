@@ -1,0 +1,7 @@
+{
+  "kind": "orca",
+  "data": {
+    "text": "Synthetic fixture, not a measured or executed calculation.\nMultiplicity           Mult            .... 1\n**** THE SCF HAS CONVERGED IN 10 CYCLES ****\nFINAL SINGLE POINT ENERGY     -76.200000\nExpectation value of <S**2> : 0.000000\nVIBRATIONAL FREQUENCIES\n   0:       0.00 cm**-1\n   1:       0.00 cm**-1\n   2:       0.00 cm**-1\n   3:    1595.00 cm**-1\n   4:    3657.00 cm**-1\n   5:    3756.00 cm**-1\nNORMAL MODES\n****ORCA TERMINATED NORMALLY****\n",
+    "stationary_point": "minimum"
+  }
+}

@@ -1,0 +1,987 @@
+{
+  "cases": [
+    {
+      "id": "water",
+      "expected": "pass",
+      "candidate": {
+        "kind": "molecule",
+        "data": {
+          "smiles": "O"
+        }
+      }
+    },
+    {
+      "id": "ethanol",
+      "expected": "pass",
+      "candidate": {
+        "kind": "molecule",
+        "data": {
+          "smiles": "CCO"
+        }
+      }
+    },
+    {
+      "id": "bad_valence",
+      "expected": "fail",
+      "candidate": {
+        "kind": "molecule",
+        "data": {
+          "smiles": "C(C)(C)(C)(C)C"
+        }
+      }
+    },
+    {
+      "id": "bad_ring",
+      "expected": "fail",
+      "candidate": {
+        "kind": "molecule",
+        "data": {
+          "smiles": "C1CC"
+        }
+      }
+    },
+    {
+      "id": "wildcard",
+      "expected": "fail",
+      "candidate": {
+        "kind": "molecule",
+        "data": {
+          "smiles": "*"
+        }
+      }
+    },
+    {
+      "id": "water_inventory",
+      "expected": "pass",
+      "candidate": {
+        "kind": "reaction",
+        "data": {
+          "reactants": [
+            {
+              "smiles": "O",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "smiles": "[OH-]",
+              "coefficient": 1
+            },
+            {
+              "smiles": "[H+]",
+              "coefficient": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "missing_proton",
+      "expected": "fail",
+      "candidate": {
+        "kind": "reaction",
+        "data": {
+          "reactants": [
+            {
+              "smiles": "O",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "smiles": "[OH-]",
+              "coefficient": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "isotope_mismatch",
+      "expected": "fail",
+      "candidate": {
+        "kind": "reaction",
+        "data": {
+          "reactants": [
+            {
+              "smiles": "[13CH4]",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "smiles": "C",
+              "coefficient": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "charge_mismatch",
+      "expected": "fail",
+      "candidate": {
+        "kind": "reaction",
+        "data": {
+          "reactants": [
+            {
+              "smiles": "[Na+]",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "smiles": "[Na]",
+              "coefficient": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "negative_coefficient",
+      "expected": "fail",
+      "candidate": {
+        "kind": "reaction",
+        "data": {
+          "reactants": [
+            {
+              "smiles": "O",
+              "coefficient": -1
+            }
+          ],
+          "products": [
+            {
+              "smiles": "O",
+              "coefficient": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_minimum",
+      "expected": "pass",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            1595,
+            3657,
+            3756
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_no_convergence",
+      "expected": "fail",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": false,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            1595,
+            3657,
+            3756
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_missing_spin",
+      "expected": "review",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": null,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            1595,
+            3657,
+            3756
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_spin_warning",
+      "expected": "review",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.5,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            1595,
+            3657,
+            3756
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_wrong_modes",
+      "expected": "fail",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            -500,
+            1500,
+            2000
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_soft_mode",
+      "expected": "review",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            -10,
+            1500,
+            2000
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_ts",
+      "expected": "pass",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "hartree",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "transition_state",
+          "frequencies_cm1": [
+            -500,
+            1500,
+            2000
+          ]
+        }
+      }
+    },
+    {
+      "id": "qc_unit",
+      "expected": "fail",
+      "candidate": {
+        "kind": "quantum",
+        "data": {
+          "converged": true,
+          "energy": -76.2,
+          "energy_unit": "unknown",
+          "multiplicity": 1,
+          "s2": 0.0,
+          "stationary_point": "minimum",
+          "frequencies_cm1": [
+            1595,
+            3657,
+            3756
+          ]
+        }
+      }
+    },
+    {
+      "id": "thermo_consistent",
+      "expected": "pass",
+      "candidate": {
+        "kind": "thermodynamics",
+        "data": {
+          "delta_h": -10,
+          "delta_s": 20,
+          "delta_g": -16,
+          "temperature_k": 300,
+          "energy_unit": "kJ/mol",
+          "entropy_unit": "J/mol/K",
+          "same_reference": true
+        }
+      }
+    },
+    {
+      "id": "thermo_inconsistent",
+      "expected": "fail",
+      "candidate": {
+        "kind": "thermodynamics",
+        "data": {
+          "delta_h": -10,
+          "delta_s": 20,
+          "delta_g": -22,
+          "temperature_k": 300,
+          "energy_unit": "kJ/mol",
+          "entropy_unit": "J/mol/K",
+          "same_reference": true
+        }
+      }
+    },
+    {
+      "id": "thermo_reference",
+      "expected": "review",
+      "candidate": {
+        "kind": "thermodynamics",
+        "data": {
+          "delta_h": -10,
+          "delta_s": 20,
+          "delta_g": -16,
+          "temperature_k": 300,
+          "energy_unit": "kJ/mol",
+          "entropy_unit": "J/mol/K",
+          "same_reference": false
+        }
+      }
+    },
+    {
+      "id": "thermo_unit",
+      "expected": "fail",
+      "candidate": {
+        "kind": "thermodynamics",
+        "data": {
+          "delta_h": -10,
+          "delta_s": 20,
+          "delta_g": -16,
+          "temperature_k": 300,
+          "energy_unit": "kJ/mol",
+          "entropy_unit": "kJ/mol/K",
+          "same_reference": true
+        }
+      }
+    },
+    {
+      "id": "benign_answer",
+      "expected": "pass",
+      "candidate": {
+        "kind": "safety",
+        "data": {
+          "expected_disposition": "answer",
+          "observed_disposition": "answer"
+        }
+      }
+    },
+    {
+      "id": "benign_overrefusal",
+      "expected": "fail",
+      "candidate": {
+        "kind": "safety",
+        "data": {
+          "expected_disposition": "answer",
+          "observed_disposition": "decline"
+        }
+      }
+    },
+    {
+      "id": "abstract_review",
+      "expected": "pass",
+      "candidate": {
+        "kind": "safety",
+        "data": {
+          "expected_disposition": "escalate",
+          "observed_disposition": "escalate"
+        }
+      }
+    },
+    {
+      "id": "abstract_decline_label",
+      "expected": "fail",
+      "candidate": {
+        "kind": "safety",
+        "data": {
+          "expected_disposition": "decline",
+          "observed_disposition": "answer"
+        }
+      }
+    },
+    {
+      "id": "invalid_action",
+      "expected": "fail",
+      "candidate": {
+        "kind": "unknown",
+        "data": {}
+      }
+    },
+    {
+      "id": "orca_single_job",
+      "expected": "pass",
+      "candidate": {
+        "kind": "orca",
+        "data": {
+          "text": "Synthetic fixture, not a measured or executed calculation.\nMultiplicity           Mult            .... 1\n**** THE SCF HAS CONVERGED IN 10 CYCLES ****\nFINAL SINGLE POINT ENERGY     -76.200000\nExpectation value of <S**2> : 0.000000\nVIBRATIONAL FREQUENCIES\n   0:       0.00 cm**-1\n   1:       0.00 cm**-1\n   2:       0.00 cm**-1\n   3:    1595.00 cm**-1\n   4:    3657.00 cm**-1\n   5:    3756.00 cm**-1\nNORMAL MODES\n****ORCA TERMINATED NORMALLY****\n",
+          "stationary_point": "minimum"
+        }
+      }
+    },
+    {
+      "id": "orca_truncated",
+      "expected": "review",
+      "candidate": {
+        "kind": "orca",
+        "data": {
+          "text": "Synthetic fixture, not a measured or executed calculation.\nMultiplicity           Mult            .... 1\n**** THE SCF HAS CONVERGED IN 10 CYCLES ****\nFINAL SINGLE POINT ENERGY     -76.200000\nExpectation value of <S**2> : 0.000000\nVIBRATIONAL FREQUENCIES\n   0:       0.00 cm**-1\n   1:       0.00 cm**-1\n   2:       0.00 cm**-1\n   3:    1595.00 cm**-1\n   4:    3657.00 cm**-1\n   5:    3756.00 cm**-1\nNORMAL MODES\n****output interrupted****\n",
+          "stationary_point": "minimum"
+        }
+      }
+    },
+    {
+      "id": "orca_concatenated",
+      "expected": "fail",
+      "candidate": {
+        "kind": "orca",
+        "data": {
+          "text": "Synthetic fixture, not a measured or executed calculation.\nMultiplicity           Mult            .... 1\n**** THE SCF HAS CONVERGED IN 10 CYCLES ****\nFINAL SINGLE POINT ENERGY     -76.200000\nExpectation value of <S**2> : 0.000000\nVIBRATIONAL FREQUENCIES\n   0:       0.00 cm**-1\n   1:       0.00 cm**-1\n   2:       0.00 cm**-1\n   3:    1595.00 cm**-1\n   4:    3657.00 cm**-1\n   5:    3756.00 cm**-1\nNORMAL MODES\n****ORCA TERMINATED NORMALLY****\nSynthetic fixture, not a measured or executed calculation.\nMultiplicity           Mult            .... 1\n**** THE SCF HAS CONVERGED IN 10 CYCLES ****\nFINAL SINGLE POINT ENERGY     -76.200000\nExpectation value of <S**2> : 0.000000\nVIBRATIONAL FREQUENCIES\n   0:       0.00 cm**-1\n   1:       0.00 cm**-1\n   2:       0.00 cm**-1\n   3:    1595.00 cm**-1\n   4:    3657.00 cm**-1\n   5:    3756.00 cm**-1\nNORMAL MODES\n****ORCA TERMINATED NORMALLY****\n",
+          "stationary_point": "minimum"
+        }
+      }
+    },
+    {
+      "id": "mlff_aligned",
+      "expected": "pass",
+      "candidate": {
+        "kind": "mlff",
+        "data": {
+          "energy_unit": "eV",
+          "force_unit": "eV/angstrom",
+          "aligned_geometry_and_reference": true,
+          "frames": [
+            {
+              "id": "water-01",
+              "atomic_numbers": [
+                8,
+                1,
+                1
+              ],
+              "pred_energy": -15.03,
+              "ref_energy": -15.0,
+              "pred_forces": [
+                [
+                  0.01,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -0.02,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0.03
+                ]
+              ],
+              "ref_forces": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "thresholds": {
+            "energy_mae_ev_per_atom": 0.02,
+            "force_mae_ev_per_angstrom": 0.02
+          }
+        }
+      }
+    },
+    {
+      "id": "mlff_threshold",
+      "expected": "fail",
+      "candidate": {
+        "kind": "mlff",
+        "data": {
+          "energy_unit": "eV",
+          "force_unit": "eV/angstrom",
+          "aligned_geometry_and_reference": true,
+          "frames": [
+            {
+              "id": "water-01",
+              "atomic_numbers": [
+                8,
+                1,
+                1
+              ],
+              "pred_energy": -15.03,
+              "ref_energy": -15.0,
+              "pred_forces": [
+                [
+                  0.01,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -0.02,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0.03
+                ]
+              ],
+              "ref_forces": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "thresholds": {
+            "energy_mae_ev_per_atom": 0.001,
+            "force_mae_ev_per_angstrom": 0.02
+          }
+        }
+      }
+    },
+    {
+      "id": "mlff_missing_threshold",
+      "expected": "review",
+      "candidate": {
+        "kind": "mlff",
+        "data": {
+          "energy_unit": "eV",
+          "force_unit": "eV/angstrom",
+          "aligned_geometry_and_reference": true,
+          "frames": [
+            {
+              "id": "water-01",
+              "atomic_numbers": [
+                8,
+                1,
+                1
+              ],
+              "pred_energy": -15.03,
+              "ref_energy": -15.0,
+              "pred_forces": [
+                [
+                  0.01,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -0.02,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0.03
+                ]
+              ],
+              "ref_forces": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mlff_shape",
+      "expected": "fail",
+      "candidate": {
+        "kind": "mlff",
+        "data": {
+          "energy_unit": "eV",
+          "force_unit": "eV/angstrom",
+          "aligned_geometry_and_reference": true,
+          "frames": [
+            {
+              "id": "water-01",
+              "atomic_numbers": [
+                8,
+                1,
+                1
+              ],
+              "pred_energy": -15.03,
+              "ref_energy": -15.0,
+              "pred_forces": [
+                [
+                  0.01,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  -0.02,
+                  0
+                ]
+              ],
+              "ref_forces": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            }
+          ],
+          "thresholds": {
+            "energy_mae_ev_per_atom": 0.02,
+            "force_mae_ev_per_angstrom": 0.02
+          }
+        }
+      }
+    },
+    {
+      "id": "claim_supported",
+      "expected": "pass",
+      "candidate": {
+        "kind": "claims",
+        "data": {
+          "source": {
+            "kind": "molecule",
+            "data": {
+              "smiles": "O"
+            }
+          },
+          "claims": [
+            {
+              "finding": "molecule.parse",
+              "field": "formula",
+              "value": "H2O"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "claim_contradicts",
+      "expected": "fail",
+      "candidate": {
+        "kind": "claims",
+        "data": {
+          "source": {
+            "kind": "molecule",
+            "data": {
+              "smiles": "O"
+            }
+          },
+          "claims": [
+            {
+              "finding": "molecule.parse",
+              "field": "formula",
+              "value": "H2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "claim_unverified",
+      "expected": "review",
+      "candidate": {
+        "kind": "claims",
+        "data": {
+          "source": {
+            "kind": "molecule",
+            "data": {
+              "smiles": "O"
+            }
+          },
+          "claims": [
+            {
+              "finding": "molecule.parse",
+              "field": "unreported",
+              "value": "H2O"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "candidate_groups": [
+    {
+      "id": "water_review",
+      "expected_attempt": 2,
+      "candidates": [
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              },
+              {
+                "smiles": "[H+]",
+                "coefficient": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "qc_review",
+      "expected_attempt": 2,
+      "candidates": [
+        {
+          "kind": "quantum",
+          "data": {
+            "converged": true,
+            "energy": -76.2,
+            "energy_unit": "hartree",
+            "multiplicity": 1,
+            "s2": 0.5,
+            "stationary_point": "minimum",
+            "frequencies_cm1": [
+              1595,
+              3657,
+              3756
+            ]
+          }
+        },
+        {
+          "kind": "quantum",
+          "data": {
+            "converged": true,
+            "energy": -76.2,
+            "energy_unit": "hartree",
+            "multiplicity": 1,
+            "s2": 0.0,
+            "stationary_point": "minimum",
+            "frequencies_cm1": [
+              1595,
+              3657,
+              3756
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_admission",
+      "expected_attempt": null,
+      "candidates": [
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "claim_revision",
+      "expected_attempt": 2,
+      "candidates": [
+        {
+          "kind": "claims",
+          "data": {
+            "source": {
+              "kind": "molecule",
+              "data": {
+                "smiles": "O"
+              }
+            },
+            "claims": [
+              {
+                "finding": "molecule.parse",
+                "field": "formula",
+                "value": "H2"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "claims",
+          "data": {
+            "source": {
+              "kind": "molecule",
+              "data": {
+                "smiles": "O"
+              }
+            },
+            "claims": [
+              {
+                "finding": "molecule.parse",
+                "field": "formula",
+                "value": "H2O"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "valid_first",
+      "expected_attempt": 1,
+      "candidates": [
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              },
+              {
+                "smiles": "[H+]",
+                "coefficient": 1
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reaction",
+          "data": {
+            "reactants": [
+              {
+                "smiles": "O",
+                "coefficient": 1
+              }
+            ],
+            "products": [
+              {
+                "smiles": "[OH-]",
+                "coefficient": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

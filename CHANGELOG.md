@@ -1,0 +1,22 @@
+# Changelog
+
+## 0.3.0
+
+- Recomputed three genuine ORCA water energies using PySCF; hash-pinned source logs and cclib cross-check.
+- Cross-engine reference comparator with metadata compatibility checks.
+- ASE extended-XYZ aligned force/energy auditor and real RHF numerical-force pilot.
+- Controlled negative tests on real reference records; added reproducibility report and demo.
+
+## 0.2.0
+
+- Conservative single-job ORCA text parser with source hashes and line provenance.
+- Paired MLFF energy/force regression metrics and user-declared acceptance thresholds.
+- Structured scientific claim verification against computed evidence.
+- Bounded, same-kind candidate coordination, optional opt-in OpenAI selection adapter.
+- Three-policy synthetic comparison; additional regression cases and tests.
+- Local Streamlit raw ORCA file upload and expanded record selector.
+- Updated documentation, citations and limitations.
+
+## 0.1.0
+
+- Original deterministic validation harness, molecular/reaction/QC/thermodynamics checks, abstract safety disposition scoring, candidate review and CLI, Streamlit and CI.

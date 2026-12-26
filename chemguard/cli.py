@@ -1,0 +1,84 @@
+import argparse
+import json
+from pathlib import Path
+from .harness import audit, review_candidates
+from .benchmark import run_benchmark
+from .coordinator import feedback_review
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Audit structured chemistry records.")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("audit", "review", "feedback"):
+        p = sub.add_parser(name)
+        p.add_argument("file", type=Path)
+        if name == "feedback":
+            p.add_argument("--model", help="Opt in to an OpenAI API selector (requires llm extra and API key)")
+    p = sub.add_parser("orca")
+    p.add_argument("file", type=Path)
+    p.add_argument("--stationary-point", choices=["minimum","transition_state"], required=True)
+    p = sub.add_parser("extxyz")
+    p.add_argument("reference", type=Path)
+    p.add_argument("candidate", type=Path)
+    p.add_argument("--energy-threshold", type=float, required=True)
+    p.add_argument("--force-threshold", type=float, required=True)
+    p.add_argument("--same-energy-reference", action="store_true")
+    p = sub.add_parser("force-pilot")
+    p.add_argument("directory", type=Path)
+    p = sub.add_parser("independent")
+    p.add_argument("directory", type=Path)
+    p.add_argument("--fetch", action="store_true", help="Download three hash-pinned public logs")
+    p.add_argument("--output", type=Path)
+    p = sub.add_parser("benchmark")
+    p.add_argument("--output", type=Path)
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "extxyz":
+            from .asepairs import audit_extxyz
+            result=audit_extxyz(args.reference,args.candidate,energy_threshold=args.energy_threshold,force_threshold=args.force_threshold,same_energy_reference=args.same_energy_reference)
+            code={"pass":0,"fail":1,"review":2}[result["verdict"]]
+        elif args.command == "force-pilot":
+            from .force_pilot import generate_force_pilot
+            result=generate_force_pilot(args.directory)
+            code={"pass":0,"fail":1,"review":2}[result["verdict"]]
+        elif args.command == "independent":
+            from .independent import run_independent, fetch_reference_logs
+            if args.fetch:
+                fetch_reference_logs(args.directory)
+            result=run_independent(args.directory)
+            code=int(result["passed"]!=result["n_cases"])
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "benchmark":
+            result = run_benchmark()
+            code = int(result["verdict_accuracy"] != 1.0 or result["candidate_group_accuracy"] != 1.0)
+            if args.output:
+                args.output.write_text(json.dumps(result, indent=2, allow_nan=False)+"\n")
+        elif args.command == "orca":
+            if args.file.stat().st_size > 2_000_000:
+                raise ValueError("ORCA file exceeds 2 MB")
+            result = audit({"kind":"orca","data":{"text":args.file.read_text(errors="replace"),"stationary_point":args.stationary_point}}).to_dict()
+            code = {"pass":0,"fail":1,"review":2}[result["verdict"]]
+        else:
+            if args.file.stat().st_size > 1_000_000:
+                raise ValueError("JSON file exceeds 1 MB")
+            data = json.loads(args.file.read_text())
+            if args.command == "audit":
+                result = audit(data).to_dict()
+                code = {"pass":0, "fail":1, "review":2}[result["verdict"]]
+            elif args.command == "feedback":
+                if args.model:
+                    from .llm import openai_selector
+                    result = feedback_review(data, openai_selector(args.model))
+                else:
+                    result = feedback_review(data)
+                code = 0 if result["admitted_id"] is not None else 1
+            else:
+                result = review_candidates(data)
+                code = 0 if result["admitted_attempt"] is not None else 1
+        print(json.dumps(result, indent=2, allow_nan=False))
+        return code
+    except (ValueError, OSError, OverflowError, ImportError) as e:
+        parser.exit(3, f"Input error: {e}\n")
+
+if __name__ == "__main__":
+    raise SystemExit(main())

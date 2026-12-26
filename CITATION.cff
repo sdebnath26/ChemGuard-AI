@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this prototype, cite the repository and its architectural inspiration."
+title: "ChemGuard-AI: A feedback-guided computational chemistry validation harness"
+version: 0.3.0
+type: software
+authors:
+  - name: "ChemGuard-AI contributors"
+references:
+  - type: article
+    title: "ReTRACE: Feedback-Guided LLM Agent in a Chemistry Harness for Retrosynthesis Planning"
+    authors:
+      - family-names: Xie
+        given-names: Jinxiang
+      - family-names: Zhang
+        given-names: Yijian
+      - family-names: Yi
+        given-names: Qingyuan
+      - family-names: Wang
+        given-names: Jianyi
+      - family-names: Dong
+        given-names: Hao
+    year: 2026
+    url: "https://arxiv.org/abs/2610.24744"

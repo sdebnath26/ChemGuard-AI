@@ -1,0 +1,58 @@
+{
+  "kind": "mlff",
+  "data": {
+    "energy_unit": "eV",
+    "force_unit": "eV/angstrom",
+    "aligned_geometry_and_reference": true,
+    "frames": [
+      {
+        "id": "water-01",
+        "atomic_numbers": [
+          8,
+          1,
+          1
+        ],
+        "pred_energy": -15.03,
+        "ref_energy": -15.0,
+        "pred_forces": [
+          [
+            0.01,
+            0,
+            0
+          ],
+          [
+            0,
+            -0.02,
+            0
+          ],
+          [
+            0,
+            0,
+            0.03
+          ]
+        ],
+        "ref_forces": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "thresholds": {
+      "energy_mae_ev_per_atom": 0.02,
+      "force_mae_ev_per_angstrom": 0.02
+    }
+  }
+}

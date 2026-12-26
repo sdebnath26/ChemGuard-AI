@@ -1,0 +1,40 @@
+[
+  {
+    "kind": "reaction",
+    "data": {
+      "reactants": [
+        {
+          "smiles": "O",
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "smiles": "[OH-]",
+          "coefficient": 1
+        }
+      ]
+    }
+  },
+  {
+    "kind": "reaction",
+    "data": {
+      "reactants": [
+        {
+          "smiles": "O",
+          "coefficient": 1
+        }
+      ],
+      "products": [
+        {
+          "smiles": "[OH-]",
+          "coefficient": 1
+        },
+        {
+          "smiles": "[H+]",
+          "coefficient": 1
+        }
+      ]
+    }
+  }
+]

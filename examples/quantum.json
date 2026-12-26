@@ -1,0 +1,16 @@
+{
+  "kind": "quantum",
+  "data": {
+    "converged": true,
+    "energy": -76.2,
+    "energy_unit": "hartree",
+    "multiplicity": 1,
+    "s2": 0.0,
+    "stationary_point": "minimum",
+    "frequencies_cm1": [
+      1595,
+      3657,
+      3756
+    ]
+  }
+}

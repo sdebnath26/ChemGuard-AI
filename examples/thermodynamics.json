@@ -1,0 +1,12 @@
+{
+  "kind": "thermodynamics",
+  "data": {
+    "delta_h": -10,
+    "delta_s": 20,
+    "delta_g": -16,
+    "temperature_k": 300,
+    "energy_unit": "kJ/mol",
+    "entropy_unit": "J/mol/K",
+    "same_reference": true
+  }
+}

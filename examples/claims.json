@@ -1,0 +1,18 @@
+{
+  "kind": "claims",
+  "data": {
+    "source": {
+      "kind": "molecule",
+      "data": {
+        "smiles": "O"
+      }
+    },
+    "claims": [
+      {
+        "finding": "molecule.parse",
+        "field": "formula",
+        "value": "H2O"
+      }
+    ]
+  }
+}

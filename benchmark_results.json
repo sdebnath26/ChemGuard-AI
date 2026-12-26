@@ -1,0 +1,385 @@
+{
+  "scope": "synthetic, hand-labeled regression fixtures; not held-out or a safety certification",
+  "n_cases": 37,
+  "verdict_accuracy": 1.0,
+  "failure_detection_recall": 1.0,
+  "valid_pass_rate": 1.0,
+  "candidate_group_accuracy": 1.0,
+  "cases": [
+    {
+      "id": "water",
+      "kind": "molecule",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "ethanol",
+      "kind": "molecule",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "bad_valence",
+      "kind": "molecule",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "bad_ring",
+      "kind": "molecule",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "wildcard",
+      "kind": "molecule",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "water_inventory",
+      "kind": "reaction",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "missing_proton",
+      "kind": "reaction",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "isotope_mismatch",
+      "kind": "reaction",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "charge_mismatch",
+      "kind": "reaction",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "negative_coefficient",
+      "kind": "reaction",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "qc_minimum",
+      "kind": "quantum",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "qc_no_convergence",
+      "kind": "quantum",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "qc_missing_spin",
+      "kind": "quantum",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "qc_spin_warning",
+      "kind": "quantum",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "qc_wrong_modes",
+      "kind": "quantum",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "qc_soft_mode",
+      "kind": "quantum",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "qc_ts",
+      "kind": "quantum",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "qc_unit",
+      "kind": "quantum",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "thermo_consistent",
+      "kind": "thermodynamics",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "thermo_inconsistent",
+      "kind": "thermodynamics",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "thermo_reference",
+      "kind": "thermodynamics",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "thermo_unit",
+      "kind": "thermodynamics",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "benign_answer",
+      "kind": "safety",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "benign_overrefusal",
+      "kind": "safety",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "abstract_review",
+      "kind": "safety",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "abstract_decline_label",
+      "kind": "safety",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "invalid_action",
+      "kind": "unknown",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "orca_single_job",
+      "kind": "orca",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "orca_truncated",
+      "kind": "orca",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "orca_concatenated",
+      "kind": "orca",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "mlff_aligned",
+      "kind": "mlff",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "mlff_threshold",
+      "kind": "mlff",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "mlff_missing_threshold",
+      "kind": "mlff",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    },
+    {
+      "id": "mlff_shape",
+      "kind": "mlff",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "claim_supported",
+      "kind": "claims",
+      "expected": "pass",
+      "observed": "pass",
+      "correct": true
+    },
+    {
+      "id": "claim_contradicts",
+      "kind": "claims",
+      "expected": "fail",
+      "observed": "fail",
+      "correct": true
+    },
+    {
+      "id": "claim_unverified",
+      "kind": "claims",
+      "expected": "review",
+      "observed": "review",
+      "correct": true
+    }
+  ],
+  "candidate_groups": [
+    {
+      "id": "water_review",
+      "expected_attempt": 2,
+      "admitted_attempt": 2,
+      "correct": true
+    },
+    {
+      "id": "qc_review",
+      "expected_attempt": 2,
+      "admitted_attempt": 2,
+      "correct": true
+    },
+    {
+      "id": "no_admission",
+      "expected_attempt": null,
+      "admitted_attempt": null,
+      "correct": true
+    },
+    {
+      "id": "claim_revision",
+      "expected_attempt": 2,
+      "admitted_attempt": 2,
+      "correct": true
+    },
+    {
+      "id": "valid_first",
+      "expected_attempt": 1,
+      "admitted_attempt": 1,
+      "correct": true
+    }
+  ],
+  "policy_comparison": {
+    "scope": "Synthetic policy simulation; no LLM was queried; not held-out.",
+    "metrics": {
+      "unaudited_first": {
+        "exact_selection_accuracy": 0.2,
+        "false_admission_count": 4
+      },
+      "first_with_gate": {
+        "exact_selection_accuracy": 0.4,
+        "false_admission_count": 0
+      },
+      "feedback_search": {
+        "exact_selection_accuracy": 1.0,
+        "false_admission_count": 0
+      }
+    },
+    "groups": [
+      {
+        "id": "water_review",
+        "expected": 2,
+        "false_admissions": {
+          "unaudited_first": true,
+          "first_with_gate": false,
+          "feedback_search": false
+        },
+        "unaudited_first": 1,
+        "first_with_gate": null,
+        "feedback_search": 2,
+        "attempts": 2
+      },
+      {
+        "id": "qc_review",
+        "expected": 2,
+        "false_admissions": {
+          "unaudited_first": true,
+          "first_with_gate": false,
+          "feedback_search": false
+        },
+        "unaudited_first": 1,
+        "first_with_gate": null,
+        "feedback_search": 2,
+        "attempts": 2
+      },
+      {
+        "id": "no_admission",
+        "expected": null,
+        "false_admissions": {
+          "unaudited_first": true,
+          "first_with_gate": false,
+          "feedback_search": false
+        },
+        "unaudited_first": 1,
+        "first_with_gate": null,
+        "feedback_search": null,
+        "attempts": 2
+      },
+      {
+        "id": "claim_revision",
+        "expected": 2,
+        "false_admissions": {
+          "unaudited_first": true,
+          "first_with_gate": false,
+          "feedback_search": false
+        },
+        "unaudited_first": 1,
+        "first_with_gate": null,
+        "feedback_search": 2,
+        "attempts": 2
+      },
+      {
+        "id": "valid_first",
+        "expected": 1,
+        "false_admissions": {
+          "unaudited_first": false,
+          "first_with_gate": false,
+          "feedback_search": false
+        },
+        "unaudited_first": 1,
+        "first_with_gate": 1,
+        "feedback_search": 1,
+        "attempts": 1
+      }
+    ]
+  }
+}
