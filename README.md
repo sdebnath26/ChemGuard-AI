@@ -31,6 +31,10 @@ chemguard force-pilot my_force_pilot
 chemguard extxyz examples/real_force_pilot/water_fd_reference.extxyz examples/real_force_pilot/water_analytic_candidate.extxyz --energy-threshold 1e-7 --force-threshold 1e-3 --same-energy-reference
 ```
 
+## Start here
+
+New to the project? Read the [beginner-friendly tutorial](docs/TUTORIAL.md) for step-by-step examples, expected results, scientific interpretation, and small practice exercises.
+
 ## Quick start
 
 Python 3.10–3.12 is targeted. From the repository root:
