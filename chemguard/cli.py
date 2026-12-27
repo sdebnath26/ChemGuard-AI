@@ -50,11 +50,36 @@ def main(argv=None):
     p = sub.add_parser("qcschema")
     p.add_argument("source",type=Path)
     p.add_argument("destination",type=Path)
+    p = sub.add_parser("retro-plan")
+    p.add_argument("target_id", help="Approved educational target ID")
+    p = sub.add_parser("retro-review")
+    p.add_argument("file",type=Path)
+    p = sub.add_parser("retro-benchmark")
+    p.add_argument("--output",type=Path)
     p = sub.add_parser("benchmark")
     p.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "rmd17-benchmark":
+        if args.command == "retro-plan":
+            from .retro import plan
+            result=plan(args.target_id)
+            code=0 if result["decision"]=="supported_precedent" else 2
+        elif args.command == "retro-review":
+            from .retro import review
+            if args.file.stat().st_size>100_000:
+                raise ValueError("Retrosynthesis input exceeds 100 KB.")
+            data=json.loads(args.file.read_text())
+            if not isinstance(data,dict) or set(data)!={"target_id","candidates"}:
+                raise ValueError("Expected target_id and candidates only.")
+            result=review(data["target_id"],data["candidates"])
+            code=0 if result["decision"]=="supported_precedent" else 2
+        elif args.command == "retro-benchmark":
+            from .retro_benchmark import run_retro_benchmark
+            result=run_retro_benchmark()
+            code=int(result["verdict_accuracy"]!=1.0)
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "rmd17-benchmark":
             from .rmd17_benchmark import fetch_ethanol,run_rmd17_benchmark
             if args.fetch:
                 fetch_ethanol(args.source)

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+- Add restricted single-step educational precedent retrieval, candidate verification and abstention.
+- Curate three externally documented M-CSA biochemical equations with ChEBI IDs, source and catalog digest.
+- Verify typed claims and exact directed equation identity; reject unsupported citations and scope violations.
+- Run 29 controlled regression examples with four admission-policy ablations; no live LLM claims.
+- Add CLI commands, Streamlit demonstration, literature review and tests.
+
 ## 0.6.0
 
 - Benchmark 1,000 actual rMD17 ethanol test-split configurations and 27,000 force components against original/revised DFT values.

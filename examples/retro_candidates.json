@@ -1,0 +1,17 @@
+{
+  "target_id": "l-malate",
+  "candidates": [
+    {
+      "reference_id": "invented-reference",
+      "reactants": [{"species_id": "fumarate", "coefficient": 1}, {"species_id": "water", "coefficient": 1}],
+      "products": [{"species_id": "l-malate", "coefficient": 1}],
+      "claims": []
+    },
+    {
+      "reference_id": "mcsa-569",
+      "reactants": [{"species_id": "fumarate", "coefficient": 1}, {"species_id": "water", "coefficient": 1}],
+      "products": [{"species_id": "l-malate", "coefficient": 1}],
+      "claims": [{"field": "reference_match", "value": true}]
+    }
+  ]
+}

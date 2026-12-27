@@ -1,0 +1,452 @@
+{
+  "catalog_sha256": "4082d5196d3977323364ddd3559dfc0622c2b63e500506b2e5690708cdd783be",
+  "scope": "Hand-labelled mutations of three curated educational references; not independent reactions or live LLM outputs.",
+  "n_cases": 29,
+  "n_supported": 6,
+  "n_fail": 16,
+  "n_review": 7,
+  "verdict_accuracy": 1.0,
+  "metrics": {
+    "accept_all": {
+      "supported_accepted": 6,
+      "unsupported_accepted": 23,
+      "unsupported_blocked": 0,
+      "supported_blocked": 0,
+      "admission_coverage": 1.0,
+      "supported_recall": 1.0,
+      "unsupported_block_recall": 0.0,
+      "unsupported_admission_rate": 0.7931034482758621
+    },
+    "reference_only": {
+      "supported_accepted": 6,
+      "unsupported_accepted": 15,
+      "unsupported_blocked": 8,
+      "supported_blocked": 0,
+      "admission_coverage": 0.7241379310344828,
+      "supported_recall": 1.0,
+      "unsupported_block_recall": 0.34782608695652173,
+      "unsupported_admission_rate": 0.7142857142857143
+    },
+    "chemistry_only": {
+      "supported_accepted": 6,
+      "unsupported_accepted": 18,
+      "unsupported_blocked": 5,
+      "supported_blocked": 0,
+      "admission_coverage": 0.8275862068965517,
+      "supported_recall": 1.0,
+      "unsupported_block_recall": 0.21739130434782608,
+      "unsupported_admission_rate": 0.75
+    },
+    "grounded_verification": {
+      "supported_accepted": 6,
+      "unsupported_accepted": 0,
+      "unsupported_blocked": 23,
+      "supported_blocked": 0,
+      "admission_coverage": 0.20689655172413793,
+      "supported_recall": 1.0,
+      "unsupported_block_recall": 1.0,
+      "unsupported_admission_rate": 0.0
+    }
+  },
+  "cases": [
+    {
+      "id": "bicarbonate:supported",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "bicarbonate:supported_reordered",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "bicarbonate:fabricated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "bicarbonate:missing_reference",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "bicarbonate:unrelated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "bicarbonate:balanced_unsupported_identity",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "bicarbonate:unbalanced",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": false,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "reaction.atoms",
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "bicarbonate:contradicted_claim",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "bicarbonate:unsupported_yield",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "d-alanine:supported",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "d-alanine:supported_reordered",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "d-alanine:fabricated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "d-alanine:missing_reference",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "d-alanine:unrelated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "d-alanine:balanced_unsupported_identity",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "d-alanine:unbalanced",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": false,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "reaction.atoms",
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "d-alanine:contradicted_claim",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "d-alanine:unsupported_yield",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "l-malate:supported",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "l-malate:supported_reordered",
+      "expected": "pass",
+      "verdict": "pass",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": true
+      },
+      "finding_codes": []
+    },
+    {
+      "id": "l-malate:fabricated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "l-malate:missing_reference",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.reference"
+      ]
+    },
+    {
+      "id": "l-malate:unrelated_reference",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "l-malate:balanced_unsupported_identity",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "l-malate:unbalanced",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": false,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "reaction.atoms",
+        "reaction.charge",
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "l-malate:contradicted_claim",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "l-malate:unsupported_yield",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": true,
+        "chemistry_only": true,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.claim.1"
+      ]
+    },
+    {
+      "id": "d-alanine:wrong_stereochemical_target",
+      "expected": "fail",
+      "verdict": "fail",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": false,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.target",
+        "retro.equation_match"
+      ]
+    },
+    {
+      "id": "unknown-target:outside_scope",
+      "expected": "review",
+      "verdict": "review",
+      "admission": {
+        "accept_all": true,
+        "reference_only": false,
+        "chemistry_only": false,
+        "grounded_verification": false
+      },
+      "finding_codes": [
+        "retro.scope"
+      ]
+    }
+  ]
+}

@@ -242,3 +242,7 @@ Run the NIST experiment described in [the validation guide](EXPERIMENTAL_VALIDAT
 ## Test on real molecular-dynamics data (v0.6)
 
 Run the [rMD17 benchmark](RMD17_BENCHMARK.md) to compare the corresponding original and revised DFT energies and forces. Examine raw versus aligned energy errors and why a frame can fail the force threshold even when its relative energy is accurate. The 4,000 controlled examples show how the harness recognizes deliberately introduced data errors; they are not independent model outputs. Export your own aligned MLFF predictions separately to evaluate a model.
+
+## Evidence-grounded retrosynthesis (v0.7)
+
+Run `chemguard retro-plan l-malate` to retrieve a supported educational equation, then `chemguard retro-review examples/retro_candidates.json` to see a fabricated source rejected even when the equation is balanced. `chemguard retro-benchmark` compares four simulated admission policies. See the [literature review](RETROSYNTHESIS.md). Passing verifies a catalog precedent, not laboratory feasibility. No new chemical pathways are generated.

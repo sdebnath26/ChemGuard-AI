@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "Hand-curated educational biochemical equations, not synthesis procedures.",
+  "species": {
+    "water": {"name": "water", "smiles": "O", "chebi": "15377"},
+    "carbon-dioxide": {"name": "carbon dioxide", "smiles": "O=C=O", "chebi": "16526"},
+    "bicarbonate": {"name": "hydrogencarbonate", "smiles": "O=C(O)[O-]", "chebi": "17544"},
+    "hydron": {"name": "hydron", "smiles": "[H+]", "chebi": "15378"},
+    "fumarate": {"name": "fumarate(2-)", "smiles": "O=C([O-])/C=C/C(=O)[O-]", "chebi": "29806"},
+    "l-malate": {"name": "(S)-malate(2-)", "smiles": "O=C([O-])[C@@H](O)CC(=O)[O-]", "chebi": "15589"},
+    "l-alanine": {"name": "L-alanine zwitterion", "smiles": "C[C@H]([NH3+])C(=O)[O-]", "chebi": "57972"},
+    "d-alanine": {"name": "D-alanine zwitterion", "smiles": "C[C@@H]([NH3+])C(=O)[O-]", "chebi": "57416"}
+  },
+  "records": [
+    {
+      "reference_id": "mcsa-516",
+      "target_id": "bicarbonate",
+      "source_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/516/",
+      "source_title": "M-CSA carbonate dehydratase (gamma class), EC 4.2.1.1",
+      "orientation": "as listed",
+      "reactants": [{"species_id": "water", "coefficient": 1}, {"species_id": "carbon-dioxide", "coefficient": 1}],
+      "products": [{"species_id": "bicarbonate", "coefficient": 1}, {"species_id": "hydron", "coefficient": 1}]
+    },
+    {
+      "reference_id": "mcsa-569",
+      "target_id": "l-malate",
+      "source_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/569/",
+      "source_title": "M-CSA fumarate hydratase (class II), EC 4.2.1.2",
+      "orientation": "reverse of listed dehydration; source explicitly describes reversible hydration",
+      "reactants": [{"species_id": "fumarate", "coefficient": 1}, {"species_id": "water", "coefficient": 1}],
+      "products": [{"species_id": "l-malate", "coefficient": 1}]
+    },
+    {
+      "reference_id": "mcsa-213",
+      "target_id": "d-alanine",
+      "source_url": "https://www.ebi.ac.uk/thornton-srv/m-csa/entry/213/",
+      "source_title": "M-CSA alanine racemase, EC 5.1.1.1",
+      "orientation": "as listed",
+      "reactants": [{"species_id": "l-alanine", "coefficient": 1}],
+      "products": [{"species_id": "d-alanine", "coefficient": 1}]
+    }
+  ]
+}

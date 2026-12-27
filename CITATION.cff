@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this prototype, cite the repository and its architectural inspiration."
 title: "ChemGuard-AI: A feedback-guided computational chemistry validation harness"
-version: 0.6.0
+version: 0.7.0
 type: software
 authors:
   - name: "ChemGuard-AI contributors"
@@ -31,3 +31,17 @@ references:
     year: 2020
     doi: "10.1088/2632-2153/abba6f"
     url: "https://github.com/andersx/rmd17-npz"
+  - type: article
+    title: "Chain-of-Verification Reduces Hallucination in Large Language Models"
+    authors:
+      - family-names: Dhuliawala
+        given-names: Shehzaad
+    year: 2024
+    doi: "10.18653/v1/2024.findings-acl.212"
+  - type: article
+    title: "Detecting hallucinations in large language models using semantic entropy"
+    authors:
+      - family-names: Farquhar
+        given-names: Sebastian
+    year: 2024
+    doi: "10.1038/s41586-024-07421-0"

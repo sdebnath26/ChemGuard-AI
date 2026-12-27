@@ -1,4 +1,4 @@
-# ChemGuard-AI v0.6.0
+# ChemGuard-AI v0.7.0
 
 **A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
 
@@ -14,6 +14,18 @@ flowchart LR
     F --> G[Next supplied candidate or human review]
     G --> B
 ```
+
+## v0.7: evidence-grounded educational retrosynthesis
+
+A restricted single-step precedent retriever and candidate verifier against three independently sourced M-CSA biochemical equations. The original hybrid combines exact retrieval, molecular/charge conservation, typed claim checks, source matching and abstention. It does not generate novel reaction routes, infer conditions or call a live LLM.
+
+```bash
+chemguard retro-plan l-malate
+chemguard retro-review examples/retro_candidates.json
+chemguard retro-benchmark
+```
+
+In 29 controlled cases (six supported, 23 contradictory or insufficient-evidence), the grounded gate admitted six supported and zero unsupported candidates; chemistry-only admitted 18 unsupported candidates. The tests are catalog mutations, not real LLM responses. See the [literature review, algorithm, limitations and benchmark](docs/RETROSYNTHESIS.md).
 
 ## v0.6: real 1,000-frame comparative benchmark
 

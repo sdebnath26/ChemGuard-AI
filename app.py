@@ -111,3 +111,28 @@ with st.expander("Real rMD17 benchmark (v0.6)"):
     st.write("Frame verdicts",metrics["frame_verdicts"])
     st.caption("Controlled errors on real reference arrays (not AI-generated outputs).")
     st.json(report["controlled_challenges"])
+
+with st.expander("Evidence-grounded retrosynthesis (v0.7)"):
+    from chemguard.retro import targets, plan
+    from chemguard.retro_benchmark import run_retro_benchmark
+    choices={t["target_id"]:t["name"] for t in targets()}
+    selected=st.selectbox("Approved educational target",list(choices),format_func=choices.get)
+    st.caption("Single-step precedent lookup only. No conditions, new structures or synthesis instructions.")
+    if st.button("Retrieve and verify precedent"):
+        result=plan(selected)
+        if result["accepted"]:
+            st.success("SUPPORTED PRECEDENT — not a feasibility guarantee")
+            for record in result["accepted"]:
+                st.write(record["source_title"])
+                st.write(record["source_url"])
+                st.json({"reactants":record["reactants"],"products":record["products"]})
+        else:
+            st.warning("ABSTAIN — no verified precedent")
+        st.json(result["trace"])
+    if st.button("Compare hallucination-mitigation policies"):
+        benchmark=run_retro_benchmark()
+        st.caption("Controlled catalog mutations, not live LLM outputs.")
+        st.dataframe([{"Policy":name,"Supported accepted":m["supported_accepted"],
+                       "Unsupported accepted":m["unsupported_accepted"],
+                       "Unsupported blocked":m["unsupported_blocked"]}
+                      for name,m in benchmark["metrics"].items()],hide_index=True)

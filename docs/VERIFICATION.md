@@ -25,3 +25,11 @@ Python 3.12.16, PySCF 2.15.1, cclib 1.8.1, ASE 3.30.0, pytest 9.2.0, RDKit 2026.
 - Actual 1,000-frame rMD17 NPZ conversion to ASE extended XYZ succeeded; a self-pair audit returned zero error for all 27,000 force components (a unit/round-trip control, not independent model validation).
 - The QCArchive public API connection failed; local QCSchema adapter verified using synthetic fixtures and fresh PySCF output.
 - CI can execute the deterministic tests without external datasets; the real-data test explicitly skips if the pinned archive is not cached. To exercise it, run the documented rMD17 fetch and benchmark command first.
+
+## v0.7.0 verification
+
+- Local full test suite: 112 passed (one third-party pytest deprecation warning), including the v0.6 cached real dataset and the new Streamlit interaction tests.
+- Existing synthetic regression still achieves 1.0 verdict and candidate-group accuracy.
+- New 29-case controlled benchmark reproduces the recorded triage verdicts and policy ablation exactly. Six supported cases admitted, 23 unsupported cases blocked by the full grounded gate.
+- CLI example rejected a fabricated reference and admitted a matching catalog precedent. No external LLM was called.
+- Three source equations are manually curated; the benchmark cases are dependent mutations, not an estimate of real-world hallucination rates.
