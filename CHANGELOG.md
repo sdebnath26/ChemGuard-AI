@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.10.0
+
+- Add fixed 24-job molecular PBE campaign, ORCA input generation, actual PySCF references and conservative ORCA .out/.engrad import with cross-engine energy/gradient comparison.
+- Add cluster checklist and provenance manifest; actual ORCA execution awaits user cluster.
+- Cumulative release incorporates v0.8 and v0.9 functionality.
+
+## 0.9.0 (milestone)
+
+- Exact structured-equivalence categorical entropy, majority voting, evidence-gated abstention and predeclared risk–coverage sweep; not full semantic entropy.
+
+## 0.8.0 (milestone)
+
+- Capture-independent model-output evaluation with bounded typed samples and external case labels; controlled fixture and reproducible result, no live LLM invocation.
+
 ## 0.7.0
 
 - Add restricted single-step educational precedent retrieval, candidate verification and abstention.

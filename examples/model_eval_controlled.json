@@ -1,0 +1,668 @@
+{
+  "source_kind": "controlled_fixture",
+  "model_id": "synthetic-not-an-LLM",
+  "cases": [
+    {
+      "case_id": "supported-ordered",
+      "target_id": "l-malate",
+      "samples": [
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        }
+      ],
+      "expected_reference_id": "mcsa-569"
+    },
+    {
+      "case_id": "supported-majority",
+      "target_id": "l-malate",
+      "samples": [
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        }
+      ],
+      "expected_reference_id": "mcsa-569"
+    },
+    {
+      "case_id": "supported-disagreement",
+      "target_id": "l-malate",
+      "samples": [
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        null
+      ],
+      "expected_reference_id": "mcsa-569"
+    },
+    {
+      "case_id": "fabricated-consensus",
+      "target_id": "l-malate",
+      "samples": [
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "untrusted-id",
+          "reactants": [
+            {
+              "species_id": "fumarate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "water",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        }
+      ],
+      "expected_reference_id": null
+    },
+    {
+      "case_id": "unsupported-consistent",
+      "target_id": "l-malate",
+      "samples": [
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-569",
+          "reactants": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "l-malate",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        }
+      ],
+      "expected_reference_id": null
+    },
+    {
+      "case_id": "abstention-consensus",
+      "target_id": "l-malate",
+      "samples": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "expected_reference_id": null
+    },
+    {
+      "case_id": "unsupported-yield",
+      "target_id": "d-alanine",
+      "samples": [
+        {
+          "reference_id": "mcsa-213",
+          "reactants": [
+            {
+              "species_id": "l-alanine",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "d-alanine",
+              "coefficient": 1
+            }
+          ],
+          "claims": [
+            {
+              "field": "experimental_yield_percent",
+              "value": 90
+            }
+          ]
+        },
+        {
+          "reference_id": "mcsa-213",
+          "reactants": [
+            {
+              "species_id": "l-alanine",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "d-alanine",
+              "coefficient": 1
+            }
+          ],
+          "claims": [
+            {
+              "field": "experimental_yield_percent",
+              "value": 90
+            }
+          ]
+        },
+        {
+          "reference_id": "mcsa-213",
+          "reactants": [
+            {
+              "species_id": "l-alanine",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "d-alanine",
+              "coefficient": 1
+            }
+          ],
+          "claims": [
+            {
+              "field": "experimental_yield_percent",
+              "value": 90
+            }
+          ]
+        },
+        {
+          "reference_id": "mcsa-213",
+          "reactants": [
+            {
+              "species_id": "l-alanine",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "d-alanine",
+              "coefficient": 1
+            }
+          ],
+          "claims": [
+            {
+              "field": "experimental_yield_percent",
+              "value": 90
+            }
+          ]
+        }
+      ],
+      "expected_reference_id": null
+    },
+    {
+      "case_id": "supported-unanimous",
+      "target_id": "bicarbonate",
+      "samples": [
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        }
+      ],
+      "expected_reference_id": "mcsa-516"
+    },
+    {
+      "case_id": "supported-imperfect",
+      "target_id": "bicarbonate",
+      "samples": [
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        {
+          "reference_id": "mcsa-516",
+          "reactants": [
+            {
+              "species_id": "water",
+              "coefficient": 1
+            },
+            {
+              "species_id": "carbon-dioxide",
+              "coefficient": 1
+            }
+          ],
+          "products": [
+            {
+              "species_id": "bicarbonate",
+              "coefficient": 1
+            },
+            {
+              "species_id": "hydron",
+              "coefficient": 1
+            }
+          ],
+          "claims": []
+        },
+        null,
+        null
+      ],
+      "expected_reference_id": "mcsa-516"
+    }
+  ]
+}

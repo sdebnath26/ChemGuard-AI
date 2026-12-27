@@ -1,4 +1,4 @@
-# ChemGuard-AI v0.7.0
+# ChemGuard-AI v0.10.0
 
 **A feedback-guided validation harness for computational chemistry and AI-generated scientific records.**
 
@@ -14,6 +14,21 @@ flowchart LR
     F --> G[Next supplied candidate or human review]
     G --> B
 ```
+
+## v0.8–v0.10: captured model evaluation, uncertainty and independent DFT evidence
+
+- v0.8: audit externally captured, typed candidate samples against the restricted educational catalog with independently supplied case labels. No LLM has been called for the controlled benchmark.
+- v0.9: group structured equivalent proposals, quantify categorical entropy and majority support, and combine the confidence gate with independent verification; compare risk and coverage. Nine controlled case groups yield three supported admissions, zero unsupported admissions, six abstentions.
+- v0.10: prepare 24 fixed-geometry PBE energy/gradient ORCA jobs and fresh PySCF references for four small molecules, two basis sets and three geometries. Cross-engine validation is pending actual ORCA cluster outputs.
+
+```bash
+chemguard model-eval examples/model_eval_controlled.json --sweep
+chemguard dft-prepare dft_jobs
+chemguard dft-local --output my_pyscf_reference.json
+chemguard dft-audit dft_jobs datasets/dft_pyscf_results.json
+```
+
+See [model evaluation and uncertainty](docs/MODEL_EVALUATION.md) and [cluster DFT plan](docs/DFT_CAMPAIGN.md). Exact categorical entropy is not full semantic entropy or calibrated confidence; fixed-geometry comparisons do not validate pathways or experimental accuracy.
 
 ## v0.7: evidence-grounded educational retrosynthesis
 

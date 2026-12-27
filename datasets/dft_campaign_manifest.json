@@ -1,0 +1,1165 @@
+{
+  "schema_version": 1,
+  "scope": "Fixed geometries; no optimizations, reaction energetics or TS claims.",
+  "n_jobs": 24,
+  "jobs": [
+    {
+      "id": "water-base-def2-svp",
+      "molecule": "water",
+      "variant": "base",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.757,
+          0,
+          0.587
+        ]
+      ],
+      "geometry_sha256": "fc22373df3bfe9673f8a8b1b3689ca8a16fe339d7c3310aa1e507c6ec5ad435d",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "3a960dc856a8fb4a6971ddf036b519d9810bffb4d4bfab236f385c63f7df2e82",
+      "output": "water-base-def2-svp.out",
+      "engrad": "water-base-def2-svp.engrad"
+    },
+    {
+      "id": "water-base-def2-tzvp",
+      "molecule": "water",
+      "variant": "base",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.757,
+          0,
+          0.587
+        ]
+      ],
+      "geometry_sha256": "fc22373df3bfe9673f8a8b1b3689ca8a16fe339d7c3310aa1e507c6ec5ad435d",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "780cfeb0bb4ec4bfc2e6e6765295d1a94f02fee14f4697e47c5cfadd7d201e54",
+      "output": "water-base-def2-tzvp.out",
+      "engrad": "water-base-def2-tzvp.engrad"
+    },
+    {
+      "id": "water-xplus-def2-svp",
+      "molecule": "water",
+      "variant": "xplus",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.717,
+          0,
+          0.587
+        ]
+      ],
+      "geometry_sha256": "e9be62614c1eedf812ce8e41093344b96868c7cba82f499ea1da966310b9872e",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "d836faa855d101f35cc713f4780e73971697573c0b045d74e2aa6c1e352b8188",
+      "output": "water-xplus-def2-svp.out",
+      "engrad": "water-xplus-def2-svp.engrad"
+    },
+    {
+      "id": "water-xplus-def2-tzvp",
+      "molecule": "water",
+      "variant": "xplus",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.717,
+          0,
+          0.587
+        ]
+      ],
+      "geometry_sha256": "e9be62614c1eedf812ce8e41093344b96868c7cba82f499ea1da966310b9872e",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "8a06070ea566078be452cd7843addd5ececfb6fad789bd952c095315e4ae35ba",
+      "output": "water-xplus-def2-tzvp.out",
+      "engrad": "water-xplus-def2-tzvp.engrad"
+    },
+    {
+      "id": "water-zminus-def2-svp",
+      "molecule": "water",
+      "variant": "zminus",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.757,
+          0,
+          0.5569999999999999
+        ]
+      ],
+      "geometry_sha256": "686e591971a0d5a7df4cfe87501352103719e3af817f1d13c56a2e02762f8ce4",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "3ed50a253e647e45a5240eea1cf04baaf97800934b7ceabc72380a17c4752819",
+      "output": "water-zminus-def2-svp.out",
+      "engrad": "water-zminus-def2-svp.engrad"
+    },
+    {
+      "id": "water-zminus-def2-tzvp",
+      "molecule": "water",
+      "variant": "zminus",
+      "symbols": [
+        "O",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        8,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.757,
+          0,
+          0.587
+        ],
+        [
+          -0.757,
+          0,
+          0.5569999999999999
+        ]
+      ],
+      "geometry_sha256": "686e591971a0d5a7df4cfe87501352103719e3af817f1d13c56a2e02762f8ce4",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "1d643c8e0d3ade757b8b34501ca19f725491bfea5dc57dce73bc10677ead0242",
+      "output": "water-zminus-def2-tzvp.out",
+      "engrad": "water-zminus-def2-tzvp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-base-def2-svp",
+      "molecule": "carbon-dioxide",
+      "variant": "base",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0,
+          0,
+          -1.16
+        ]
+      ],
+      "geometry_sha256": "0113f88995d3d04dc69fbb5dca0d24131ebfa070103523b05ed3a33c4bb337e4",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "988aae878ec5312ec67bd24d90d6ebae6c37691219c34ffe89cd15c72cbbe4d5",
+      "output": "carbon-dioxide-base-def2-svp.out",
+      "engrad": "carbon-dioxide-base-def2-svp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-base-def2-tzvp",
+      "molecule": "carbon-dioxide",
+      "variant": "base",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0,
+          0,
+          -1.16
+        ]
+      ],
+      "geometry_sha256": "0113f88995d3d04dc69fbb5dca0d24131ebfa070103523b05ed3a33c4bb337e4",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "1d308a8b43cc95350eafbe0a3b1c1d9daa88128d4c9315dc05248ee6b9a7306b",
+      "output": "carbon-dioxide-base-def2-tzvp.out",
+      "engrad": "carbon-dioxide-base-def2-tzvp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-xplus-def2-svp",
+      "molecule": "carbon-dioxide",
+      "variant": "xplus",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0.04,
+          0,
+          -1.16
+        ]
+      ],
+      "geometry_sha256": "024dfacefe82e8197dc5618443998e42186f44e2dce8f2605129f92ac76acbbc",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "407f4c8f0581161b3499ca9816dfd0f3da86384f873d4b4c3e590bbf15b095bc",
+      "output": "carbon-dioxide-xplus-def2-svp.out",
+      "engrad": "carbon-dioxide-xplus-def2-svp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-xplus-def2-tzvp",
+      "molecule": "carbon-dioxide",
+      "variant": "xplus",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0.04,
+          0,
+          -1.16
+        ]
+      ],
+      "geometry_sha256": "024dfacefe82e8197dc5618443998e42186f44e2dce8f2605129f92ac76acbbc",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "b34a6621122a7288af66a6504a8dcecc7ede38e167763c24215220eb97519485",
+      "output": "carbon-dioxide-xplus-def2-tzvp.out",
+      "engrad": "carbon-dioxide-xplus-def2-tzvp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-zminus-def2-svp",
+      "molecule": "carbon-dioxide",
+      "variant": "zminus",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0,
+          0,
+          -1.19
+        ]
+      ],
+      "geometry_sha256": "5c790f583dcdea4e6efacbaaf46657fe2143ee23f77dbe5c2f032d1dd94942a2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "8e1b851cbf7d786e6ce18937f764328c0c7c99bbfc5d4a684283dc806c3613c4",
+      "output": "carbon-dioxide-zminus-def2-svp.out",
+      "engrad": "carbon-dioxide-zminus-def2-svp.engrad"
+    },
+    {
+      "id": "carbon-dioxide-zminus-def2-tzvp",
+      "molecule": "carbon-dioxide",
+      "variant": "zminus",
+      "symbols": [
+        "C",
+        "O",
+        "O"
+      ],
+      "atomic_numbers": [
+        6,
+        8,
+        8
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1.16
+        ],
+        [
+          0,
+          0,
+          -1.19
+        ]
+      ],
+      "geometry_sha256": "5c790f583dcdea4e6efacbaaf46657fe2143ee23f77dbe5c2f032d1dd94942a2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "7fa0287e79b948b96df0d66b46e1cc1b9822f7dda5ad4a82bd942136420e72a6",
+      "output": "carbon-dioxide-zminus-def2-tzvp.out",
+      "engrad": "carbon-dioxide-zminus-def2-tzvp.engrad"
+    },
+    {
+      "id": "ammonia-base-def2-svp",
+      "molecule": "ammonia",
+      "variant": "base",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.47,
+          -0.814,
+          -0.27
+        ]
+      ],
+      "geometry_sha256": "6bae7c5e5c7bd8866e0e82db7c8743bff52bddae3a49db81a7e042fc312c8955",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "44afa6366854e0d8719912d70a5867d88b4b770b47e5642850b301d75307ee60",
+      "output": "ammonia-base-def2-svp.out",
+      "engrad": "ammonia-base-def2-svp.engrad"
+    },
+    {
+      "id": "ammonia-base-def2-tzvp",
+      "molecule": "ammonia",
+      "variant": "base",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.47,
+          -0.814,
+          -0.27
+        ]
+      ],
+      "geometry_sha256": "6bae7c5e5c7bd8866e0e82db7c8743bff52bddae3a49db81a7e042fc312c8955",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "68b781101869186da638844c4be758f082f0218fa98b7212dd5a86912ee83a42",
+      "output": "ammonia-base-def2-tzvp.out",
+      "engrad": "ammonia-base-def2-tzvp.engrad"
+    },
+    {
+      "id": "ammonia-xplus-def2-svp",
+      "molecule": "ammonia",
+      "variant": "xplus",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.43,
+          -0.814,
+          -0.27
+        ]
+      ],
+      "geometry_sha256": "8f78e1b39813a82569916e1f3fb80534518b1780f7c3a0422d87fb02e0a0628f",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "269ba3999dc04ae3b650227680c9a9b6358f982d405611d8e973106a6836dbab",
+      "output": "ammonia-xplus-def2-svp.out",
+      "engrad": "ammonia-xplus-def2-svp.engrad"
+    },
+    {
+      "id": "ammonia-xplus-def2-tzvp",
+      "molecule": "ammonia",
+      "variant": "xplus",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.43,
+          -0.814,
+          -0.27
+        ]
+      ],
+      "geometry_sha256": "8f78e1b39813a82569916e1f3fb80534518b1780f7c3a0422d87fb02e0a0628f",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "478e25cf9e4a7a9ff6a650b6296a7199ce37773484c8b24b06c4fdd59e2aa74c",
+      "output": "ammonia-xplus-def2-tzvp.out",
+      "engrad": "ammonia-xplus-def2-tzvp.engrad"
+    },
+    {
+      "id": "ammonia-zminus-def2-svp",
+      "molecule": "ammonia",
+      "variant": "zminus",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.47,
+          -0.814,
+          -0.30000000000000004
+        ]
+      ],
+      "geometry_sha256": "865edb24d85005bb81ca2bc6197c2e3a6091901ba9bc2948a95b1eff98c281b2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "6fca62f968640927550cd3338dd38e64f6ee44d337916ec6fac6ecc0bbf1477a",
+      "output": "ammonia-zminus-def2-svp.out",
+      "engrad": "ammonia-zminus-def2-svp.engrad"
+    },
+    {
+      "id": "ammonia-zminus-def2-tzvp",
+      "molecule": "ammonia",
+      "variant": "zminus",
+      "symbols": [
+        "N",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        7,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0.115
+        ],
+        [
+          0.94,
+          0,
+          -0.27
+        ],
+        [
+          -0.47,
+          0.814,
+          -0.27
+        ],
+        [
+          -0.47,
+          -0.814,
+          -0.30000000000000004
+        ]
+      ],
+      "geometry_sha256": "865edb24d85005bb81ca2bc6197c2e3a6091901ba9bc2948a95b1eff98c281b2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "4debf3cc1c34257a18c7bb1fe690eb2404758979d40c588596bec51d9a184031",
+      "output": "ammonia-zminus-def2-tzvp.out",
+      "engrad": "ammonia-zminus-def2-tzvp.engrad"
+    },
+    {
+      "id": "methane-base-def2-svp",
+      "molecule": "methane",
+      "variant": "base",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.63,
+          -0.63,
+          -0.63
+        ]
+      ],
+      "geometry_sha256": "291a340fe7c5ea0fd8a2df836707f968572154c3e3dae21689a2fdc83a3eeeab",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "1e658ec53f5a26ff55da609b2803bb4d87d3cca9daa23aad872a7601b7787184",
+      "output": "methane-base-def2-svp.out",
+      "engrad": "methane-base-def2-svp.engrad"
+    },
+    {
+      "id": "methane-base-def2-tzvp",
+      "molecule": "methane",
+      "variant": "base",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.63,
+          -0.63,
+          -0.63
+        ]
+      ],
+      "geometry_sha256": "291a340fe7c5ea0fd8a2df836707f968572154c3e3dae21689a2fdc83a3eeeab",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "474388031ad2937af82cb564344ffa91550ea306b6225d1bc801a9c7c9165bf7",
+      "output": "methane-base-def2-tzvp.out",
+      "engrad": "methane-base-def2-tzvp.engrad"
+    },
+    {
+      "id": "methane-xplus-def2-svp",
+      "molecule": "methane",
+      "variant": "xplus",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.67,
+          -0.63,
+          -0.63
+        ]
+      ],
+      "geometry_sha256": "a2fd13d8ae0819a453691b109437cb23126edfb2c85ae7073ba2905b900241c2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "d64c5597eeb38c0f8d6796c4b64dd289cbeb7e5d62b6a64a56d4969e749cae34",
+      "output": "methane-xplus-def2-svp.out",
+      "engrad": "methane-xplus-def2-svp.engrad"
+    },
+    {
+      "id": "methane-xplus-def2-tzvp",
+      "molecule": "methane",
+      "variant": "xplus",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.67,
+          -0.63,
+          -0.63
+        ]
+      ],
+      "geometry_sha256": "a2fd13d8ae0819a453691b109437cb23126edfb2c85ae7073ba2905b900241c2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "65381712f73beb8c23322dda7794a34c8305a99b7f363a6c8f11016fb941f6ed",
+      "output": "methane-xplus-def2-tzvp.out",
+      "engrad": "methane-xplus-def2-tzvp.engrad"
+    },
+    {
+      "id": "methane-zminus-def2-svp",
+      "molecule": "methane",
+      "variant": "zminus",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.63,
+          -0.63,
+          -0.66
+        ]
+      ],
+      "geometry_sha256": "b8083787fcf31971dd2073913fc32f79767551cff9b65aa623b125d3b94ae4d9",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "80f4457c6016cb5382866c56fb0f75057bcbe178ffc588749deff49c89a9d9fe",
+      "output": "methane-zminus-def2-svp.out",
+      "engrad": "methane-zminus-def2-svp.engrad"
+    },
+    {
+      "id": "methane-zminus-def2-tzvp",
+      "molecule": "methane",
+      "variant": "zminus",
+      "symbols": [
+        "C",
+        "H",
+        "H",
+        "H",
+        "H"
+      ],
+      "atomic_numbers": [
+        6,
+        1,
+        1,
+        1,
+        1
+      ],
+      "coords_angstrom": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.63,
+          0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          -0.63,
+          0.63
+        ],
+        [
+          -0.63,
+          0.63,
+          -0.63
+        ],
+        [
+          0.63,
+          -0.63,
+          -0.66
+        ]
+      ],
+      "geometry_sha256": "b8083787fcf31971dd2073913fc32f79767551cff9b65aa623b125d3b94ae4d9",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "input_sha256": "0c552d0a0a92003ba2b85737e95d3250eeb33f854cfc6be0536cc00e238db8b0",
+      "output": "methane-zminus-def2-tzvp.out",
+      "engrad": "methane-zminus-def2-tzvp.engrad"
+    }
+  ]
+}

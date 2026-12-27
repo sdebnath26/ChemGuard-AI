@@ -1,0 +1,890 @@
+{
+  "schema_version": 1,
+  "scope": "Fresh PySCF PBE numerical reference values, not experimental validation.",
+  "n_planned": 24,
+  "n_converged": 24,
+  "records": [
+    {
+      "id": "water-base-def2-svp",
+      "geometry_sha256": "fc22373df3bfe9673f8a8b1b3689ca8a16fe339d7c3310aa1e507c6ec5ad435d",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.27201437278154,
+      "gradient_hartree_per_bohr": [
+        [
+          -1.6006509277029525e-16,
+          1.595937959206482e-17,
+          0.02266587030707301
+        ],
+        [
+          -0.010597376901912536,
+          7.770053980929565e-17,
+          -0.011333415564575011
+        ],
+        [
+          0.010597376901913425,
+          -2.1334259485502665e-17,
+          -0.011333415564578786
+        ]
+      ]
+    },
+    {
+      "id": "water-base-def2-tzvp",
+      "geometry_sha256": "fc22373df3bfe9673f8a8b1b3689ca8a16fe339d7c3310aa1e507c6ec5ad435d",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.37644953569412,
+      "gradient_hartree_per_bohr": [
+        [
+          -5.453438113211389e-16,
+          -2.762650576811676e-16,
+          0.01467330222257246
+        ],
+        [
+          -0.010570837225739371,
+          -2.9222554752057968e-15,
+          -0.007336980875623178
+        ],
+        [
+          0.01057083722574026,
+          2.9331045933669272e-15,
+          -0.007336980875622956
+        ]
+      ]
+    },
+    {
+      "id": "water-xplus-def2-svp",
+      "geometry_sha256": "e9be62614c1eedf812ce8e41093344b96868c7cba82f499ea1da966310b9872e",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.27005889383511,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.028889951567615896,
+          4.09067634785361e-17,
+          0.04207390100870789
+        ],
+        [
+          -0.013061818736816555,
+          -6.359174689625851e-17,
+          -0.008961698544577734
+        ],
+        [
+          0.04195127157195122,
+          2.0925562255590716e-16,
+          -0.03311312723048743
+        ]
+      ]
+    },
+    {
+      "id": "water-xplus-def2-tzvp",
+      "geometry_sha256": "e9be62614c1eedf812ce8e41093344b96868c7cba82f499ea1da966310b9872e",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.37451621186787,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.028260838008958497,
+          1.390796816707182e-16,
+          0.033424138888905386
+        ],
+        [
+          -0.013089235137885957,
+          -1.2059429919817325e-16,
+          -0.005004480405406575
+        ],
+        [
+          0.04134977762704439,
+          -9.843647801242888e-17,
+          -0.028420266429057373
+        ]
+      ]
+    },
+    {
+      "id": "water-zminus-def2-svp",
+      "geometry_sha256": "686e591971a0d5a7df4cfe87501352103719e3af817f1d13c56a2e02762f8ce4",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.27101392483847,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.017025103098489355,
+          6.049519840119526e-16,
+          0.03588486629881249
+        ],
+        [
+          -0.0088070558447928,
+          -3.5928868387200854e-17,
+          -0.011853647432053416
+        ],
+        [
+          0.025832363566097527,
+          -6.255523709434766e-17,
+          -0.02403183174619916
+        ]
+      ]
+    },
+    {
+      "id": "water-zminus-def2-tzvp",
+      "geometry_sha256": "686e591971a0d5a7df4cfe87501352103719e3af817f1d13c56a2e02762f8ce4",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -76.37568527114438,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.016511218611795844,
+          -8.502908920511424e-16,
+          0.02758239735120238
+        ],
+        [
+          -0.008803847105209428,
+          3.1475466105271626e-17,
+          -0.007891352304295607
+        ],
+        [
+          0.025315172658209484,
+          1.4494228898244396e-16,
+          -0.01969147103217206
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-base-def2-svp",
+      "geometry_sha256": "0113f88995d3d04dc69fbb5dca0d24131ebfa070103523b05ed3a33c4bb337e4",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.25568770159563,
+      "gradient_hartree_per_bohr": [
+        [
+          -1.160800713513054e-16,
+          -6.262567366514947e-16,
+          -4.6078580621250476e-11
+        ],
+        [
+          2.985477429326631e-16,
+          -1.0514443143233688e-16,
+          -0.030810231016644707
+        ],
+        [
+          1.4240176856616344e-16,
+          -8.547485579020175e-16,
+          0.03081023106266656
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-base-def2-tzvp",
+      "geometry_sha256": "0113f88995d3d04dc69fbb5dca0d24131ebfa070103523b05ed3a33c4bb337e4",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.47878832033666,
+      "gradient_hartree_per_bohr": [
+        [
+          -3.418771991944851e-16,
+          -5.510677279032587e-16,
+          -2.1948151034307905e-11
+        ],
+        [
+          5.019783602378557e-16,
+          -4.214068482664439e-16,
+          -0.023435240461353146
+        ],
+        [
+          8.277374540906027e-16,
+          8.096635717717966e-17,
+          0.023435240483324904
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-xplus-def2-svp",
+      "geometry_sha256": "024dfacefe82e8197dc5618443998e42186f44e2dce8f2605129f92ac76acbbc",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.25562846883884,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.004194405167687709,
+          4.71199597499242e-16,
+          0.0013218952031748554
+        ],
+        [
+          0.0026056501481972263,
+          4.039329975430092e-16,
+          -0.030811164452867246
+        ],
+        [
+          0.0015885583429621764,
+          -4.302360341546898e-16,
+          0.02948924371211703
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-xplus-def2-tzvp",
+      "geometry_sha256": "024dfacefe82e8197dc5618443998e42186f44e2dce8f2605129f92ac76acbbc",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.47871466006063,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.004702734761301841,
+          -5.228955022915556e-16,
+          0.00121823414686505
+        ],
+        [
+          0.002734176296401755,
+          -1.8415640082250274e-16,
+          -0.02342069476493691
+        ],
+        [
+          0.0019685682989823983,
+          6.12620350532586e-16,
+          0.02220252765386732
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-zminus-def2-svp",
+      "geometry_sha256": "5c790f583dcdea4e6efacbaaf46657fe2143ee23f77dbe5c2f032d1dd94942a2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.25573000570088,
+      "gradient_hartree_per_bohr": [
+        [
+          4.3366640090608096e-16,
+          -9.527037191725662e-17,
+          0.05468010712947147
+        ],
+        [
+          2.969777539635961e-16,
+          3.998117381557475e-16,
+          -0.027388212882543783
+        ],
+        [
+          -5.829598069952678e-16,
+          2.9169293795282053e-16,
+          -0.02729123708525094
+        ]
+      ]
+    },
+    {
+      "id": "carbon-dioxide-zminus-def2-tzvp",
+      "geometry_sha256": "5c790f583dcdea4e6efacbaaf46657fe2143ee23f77dbe5c2f032d1dd94942a2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -188.47850796519694,
+      "gradient_hartree_per_bohr": [
+        [
+          -8.082208924223917e-17,
+          -5.940575091606004e-16,
+          0.050864268218623054
+        ],
+        [
+          -3.494641126377016e-16,
+          -7.06243208430852e-17,
+          -0.019465122651816102
+        ],
+        [
+          5.749403761693121e-16,
+          3.00884432486153e-16,
+          -0.031398905688739376
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-base-def2-svp",
+      "geometry_sha256": "6bae7c5e5c7bd8866e0e82db7c8743bff52bddae3a49db81a7e042fc312c8955",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.432509806998205,
+      "gradient_hartree_per_bohr": [
+        [
+          -3.436699408542257e-05,
+          -7.96385967425945e-15,
+          -0.016027524474580446
+        ],
+        [
+          -0.008561756788322272,
+          4.074059069703734e-17,
+          0.00533298926178416
+        ],
+        [
+          0.0042980954350432254,
+          -0.007457116090440419,
+          0.005347081683535593
+        ],
+        [
+          0.004298095435044447,
+          0.007457116090440419,
+          0.005347081683538368
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-base-def2-tzvp",
+      "geometry_sha256": "6bae7c5e5c7bd8866e0e82db7c8743bff52bddae3a49db81a7e042fc312c8955",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.50796081750162,
+      "gradient_hartree_per_bohr": [
+        [
+          -3.223195021852753e-05,
+          -3.129975196611899e-15,
+          -0.005325598291388456
+        ],
+        [
+          -0.004887777602431642,
+          2.7079876257780477e-16,
+          0.0017663128824153551
+        ],
+        [
+          0.002460020051725853,
+          -0.004274172634953999,
+          0.00177952329898301
+        ],
+        [
+          0.002460020051725076,
+          0.00427417263494978,
+          0.0017795232989838983
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-xplus-def2-svp",
+      "geometry_sha256": "8f78e1b39813a82569916e1f3fb80534518b1780f7c3a0422d87fb02e0a0628f",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.431787129160206,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.009859694040565144,
+          -0.011340180191250576,
+          -0.0211970569300437
+        ],
+        [
+          -0.009834399305661323,
+          -0.002464510024169332,
+          0.004054096925724893
+        ],
+        [
+          0.004927502526667293,
+          -0.006089878317471209,
+          0.005889448323184832
+        ],
+        [
+          0.014766698154990321,
+          0.019894665577004034,
+          0.011253082785321111
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-xplus-def2-tzvp",
+      "geometry_sha256": "8f78e1b39813a82569916e1f3fb80534518b1780f7c3a0422d87fb02e0a0628f",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.507379354031734,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.009728813384906436,
+          -0.01064073114698906,
+          -0.010093585829191731
+        ],
+        [
+          -0.006260618491358727,
+          -0.002542472525704578,
+          0.0005005168599497845
+        ],
+        [
+          0.0031159563904453735,
+          -0.0029007902879449876,
+          0.0022800070423966146
+        ],
+        [
+          0.012873557414941561,
+          0.016084027510095966,
+          0.007312799759592092
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-zminus-def2-svp",
+      "geometry_sha256": "865edb24d85005bb81ca2bc6197c2e3a6091901ba9bc2948a95b1eff98c281b2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.4326990531821,
+      "gradient_hartree_per_bohr": [
+        [
+          0.005047138899128362,
+          0.008800959197525722,
+          -0.012083034832492512
+        ],
+        [
+          -0.009134539013367471,
+          -0.0007647491562844052,
+          0.005402147197616558
+        ],
+        [
+          0.00392227361961095,
+          -0.008335552387565892,
+          0.005416107736865627
+        ],
+        [
+          0.00016536055811500194,
+          0.00029939780801635507,
+          0.0012645449836933276
+        ]
+      ]
+    },
+    {
+      "id": "ammonia-zminus-def2-tzvp",
+      "geometry_sha256": "865edb24d85005bb81ca2bc6197c2e3a6091901ba9bc2948a95b1eff98c281b2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -56.507949332986406,
+      "gradient_hartree_per_bohr": [
+        [
+          0.004770690928307467,
+          0.008318589783962431,
+          -0.0013022125015234032
+        ],
+        [
+          -0.005484171015982975,
+          -0.0007390902644540959,
+          0.001766490368688145
+        ],
+        [
+          0.0021182359429499087,
+          -0.005160230082632333,
+          0.001779567955102701
+        ],
+        [
+          -0.0014046098616152802,
+          -0.002419223908836532,
+          -0.0022440139593221664
+        ]
+      ]
+    },
+    {
+      "id": "methane-base-def2-svp",
+      "geometry_sha256": "291a340fe7c5ea0fd8a2df836707f968572154c3e3dae21689a2fdc83a3eeeab",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.41455763976652,
+      "gradient_hartree_per_bohr": [
+        [
+          6.241363181223802e-15,
+          -1.5111951888928167e-14,
+          -4.137483663040454e-14
+        ],
+        [
+          -0.005632975668946827,
+          -0.005632975668951379,
+          -0.005632975668953599
+        ],
+        [
+          0.0056329756689548205,
+          0.0056329756689499355,
+          -0.0056329756689598165
+        ],
+        [
+          0.005632975668959372,
+          -0.00563297566895915,
+          0.005632975668951712
+        ],
+        [
+          -0.005632975668962037,
+          0.005632975668961038,
+          0.0056329756689595945
+        ]
+      ]
+    },
+    {
+      "id": "methane-base-def2-tzvp",
+      "geometry_sha256": "291a340fe7c5ea0fd8a2df836707f968572154c3e3dae21689a2fdc83a3eeeab",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.462939531213785,
+      "gradient_hartree_per_bohr": [
+        [
+          4.5982556949499735e-15,
+          1.6393771941644282e-15,
+          -2.7608247782736557e-14
+        ],
+        [
+          -0.0019939810065522368,
+          -0.001993981006547685,
+          -0.001993981006544021
+        ],
+        [
+          0.0019939810065419117,
+          0.0019939810065497943,
+          -0.0019939810065418007
+        ],
+        [
+          0.0019939810065523478,
+          -0.0019939810065464636,
+          0.0019939810065452424
+        ],
+        [
+          -0.001993981006553014,
+          0.001993981006547907,
+          0.001993981006538914
+        ]
+      ]
+    },
+    {
+      "id": "methane-xplus-def2-svp",
+      "geometry_sha256": "a2fd13d8ae0819a453691b109437cb23126edfb2c85ae7073ba2905b900241c2",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.414570953643434,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.010346768880680174,
+          0.007121324852488203,
+          0.007121324852486663
+        ],
+        [
+          -0.00475352162998377,
+          -0.006451184133596022,
+          -0.006451184133595356
+        ],
+        [
+          0.004946551618441153,
+          0.006469407776177882,
+          -0.005114030182885254
+        ],
+        [
+          0.004946551618444817,
+          -0.005114030182885809,
+          0.006469407776181435
+        ],
+        [
+          0.005207148237956982,
+          -0.0020255191738149936,
+          -0.002025519173811996
+        ]
+      ]
+    },
+    {
+      "id": "methane-xplus-def2-tzvp",
+      "geometry_sha256": "a2fd13d8ae0819a453691b109437cb23126edfb2c85ae7073ba2905b900241c2",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.4626921036448,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.009796482928129617,
+          0.00642772046961658,
+          0.006427720469614567
+        ],
+        [
+          -0.0011324516730519818,
+          -0.002794646740627127,
+          -0.0027946467406297915
+        ],
+        [
+          0.0012311181596044163,
+          0.002814019828283776,
+          -0.0013888745195024255
+        ],
+        [
+          0.0012311181596066367,
+          -0.0013888745195024255,
+          0.002814019828279668
+        ],
+        [
+          0.008466680379189517,
+          -0.005058206502200346,
+          -0.005058206502199236
+        ]
+      ]
+    },
+    {
+      "id": "methane-zminus-def2-svp",
+      "geometry_sha256": "b8083787fcf31971dd2073913fc32f79767551cff9b65aa623b125d3b94ae4d9",
+      "method": "PBE",
+      "basis": "def2-SVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.41464420174937,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.005451354762437494,
+          0.005451354762433691,
+          0.0078020805716355075
+        ],
+        [
+          -0.006262814229926472,
+          -0.005239372729807568,
+          -0.005115553381369042
+        ],
+        [
+          0.005239372729808234,
+          0.006262814229926805,
+          -0.005115553381367821
+        ],
+        [
+          0.006252670467334243,
+          -0.006252670467334687,
+          0.004968930794160831
+        ],
+        [
+          0.0002221263304094112,
+          -0.00022212633041163166,
+          -0.0025398719580175255
+        ]
+      ]
+    },
+    {
+      "id": "methane-zminus-def2-tzvp",
+      "geometry_sha256": "b8083787fcf31971dd2073913fc32f79767551cff9b65aa623b125d3b94ae4d9",
+      "method": "PBE",
+      "basis": "def2-TZVP",
+      "charge": 0,
+      "multiplicity": 1,
+      "environment": "gas_phase",
+      "dispersion": "none",
+      "ri": false,
+      "engine": "PySCF 2.15.1",
+      "grid_level": 5,
+      "grid_pruning": false,
+      "converged": true,
+      "energy_hartree": -40.46282784529558,
+      "gradient_hartree_per_bohr": [
+        [
+          -0.0049241336870406716,
+          0.0049241336870402275,
+          0.007389902835766731
+        ],
+        [
+          -0.0026113277245167765,
+          -0.0015354097420730017,
+          -0.001419485829125433
+        ],
+        [
+          0.0015354097420686719,
+          0.0026113277245125577,
+          -0.0014194858291235457
+        ],
+        [
+          0.0026005286606980427,
+          -0.0026005286606973765,
+          0.0013434519327918393
+        ],
+        [
+          0.0033995136509596957,
+          -0.003399513650960584,
+          -0.0058943713042826085
+        ]
+      ]
+    }
+  ]
+}

@@ -56,11 +56,52 @@ def main(argv=None):
     p.add_argument("file",type=Path)
     p = sub.add_parser("retro-benchmark")
     p.add_argument("--output",type=Path)
+    p = sub.add_parser("model-eval")
+    p.add_argument("file",type=Path)
+    p.add_argument("--min-vote",type=float,default=0.75)
+    p.add_argument("--max-entropy",type=float,default=0.82)
+    p.add_argument("--sweep",action="store_true")
+    p.add_argument("--output",type=Path)
+    p = sub.add_parser("dft-prepare")
+    p.add_argument("directory",type=Path)
+    p = sub.add_parser("dft-local")
+    p.add_argument("--output",type=Path)
+    p = sub.add_parser("dft-audit")
+    p.add_argument("directory",type=Path)
+    p.add_argument("reference",type=Path)
+    p.add_argument("--output",type=Path)
     p = sub.add_parser("benchmark")
     p.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
     try:
-        if args.command == "retro-plan":
+        if args.command == "model-eval":
+            from .model_eval import evaluate_runs,risk_coverage
+            if args.file.stat().st_size>2_000_000:
+                raise ValueError("Model evaluation file exceeds 2 MB.")
+            data=json.loads(args.file.read_text())
+            result=evaluate_runs(data,min_vote=args.min_vote,max_entropy=args.max_entropy)
+            if args.sweep:
+                result["risk_coverage"]=risk_coverage(data)
+            code=0
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "dft-prepare":
+            from .dft_campaign import prepare
+            result=prepare(args.directory)
+            code=0
+        elif args.command == "dft-local":
+            from .dft_campaign import run_local
+            result=run_local()
+            code=int(result["n_converged"]!=result["n_planned"])
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "dft-audit":
+            from .dft_campaign import audit_campaign
+            result=audit_campaign(args.directory,args.reference)
+            code=1 if result["counts"]["fail"] else 2 if result["counts"]["review"] else 0
+            if args.output:
+                args.output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+        elif args.command == "retro-plan":
             from .retro import plan
             result=plan(args.target_id)
             code=0 if result["decision"]=="supported_precedent" else 2

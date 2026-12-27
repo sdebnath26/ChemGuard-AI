@@ -136,3 +136,14 @@ with st.expander("Evidence-grounded retrosynthesis (v0.7)"):
                        "Unsupported accepted":m["unsupported_accepted"],
                        "Unsupported blocked":m["unsupported_blocked"]}
                       for name,m in benchmark["metrics"].items()],hide_index=True)
+
+with st.expander("Uncertainty and model-output evaluation (v0.8–v0.9)"):
+    r=json.loads((Path(__file__).resolve().parent/"datasets"/"model_eval_controlled_results.json").read_text())
+    st.caption("Controlled structured samples; not live model outputs or calibrated probabilities.")
+    st.json(r["metrics"])
+    st.dataframe(r["risk_coverage"]["points"],hide_index=True)
+with st.expander("Cross-engine DFT campaign (v0.10)"):
+    r=json.loads((Path(__file__).resolve().parent/"datasets"/"dft_pyscf_results.json").read_text())
+    st.caption("Actual PySCF references; ORCA comparisons await cluster outputs.")
+    st.metric("Converged PySCF calculations",f'{r["n_converged"]}/{r["n_planned"]}')
+    st.dataframe([{"Case":c["id"],"Energy (Hartree)":c.get("energy_hartree"),"Converged":c["converged"]} for c in r["records"]],hide_index=True)

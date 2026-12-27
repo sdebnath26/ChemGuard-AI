@@ -33,3 +33,12 @@ Python 3.12.16, PySCF 2.15.1, cclib 1.8.1, ASE 3.30.0, pytest 9.2.0, RDKit 2026.
 - New 29-case controlled benchmark reproduces the recorded triage verdicts and policy ablation exactly. Six supported cases admitted, 23 unsupported cases blocked by the full grounded gate.
 - CLI example rejected a fabricated reference and admitted a matching catalog precedent. No external LLM was called.
 - Three source equations are manually curated; the benchmark cases are dependent mutations, not an estimate of real-world hallucination rates.
+
+## v0.10.0 verification (cumulative v0.8–v0.10)
+
+- Full local test suite: 127 passed, one third-party pytest deprecation warning. Previous synthetic benchmark remains 100% verdict and candidate-group accuracy.
+- Nine controlled model-output case groups reproduce exactly, with three supported admissions, zero unsupported admissions, six abstentions; no real LLM outputs were acquired.
+- All 24 actual PySCF PBE energy/analytic-gradient calculations converged. One water calculation was freshly rerun as part of the tests and agreed with the saved result.
+- ORCA inputs and manifest were generated and SHA-256 checked; synthetic formatting fixtures exercise ORCA artifact ingestion, modified input rejection, geometry alignment and numeric mismatch detection.
+- Actual ORCA comparison is pending; audit of the input-only directory returned 24 review, zero pass/fail, exit 2. No cluster jobs were submitted.
+- The standalone job package includes an optional site-specific Slurm template (syntax checked only); actual cluster ORCA version and output format may need parser adaptation.

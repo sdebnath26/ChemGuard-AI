@@ -246,3 +246,7 @@ Run the [rMD17 benchmark](RMD17_BENCHMARK.md) to compare the corresponding origi
 ## Evidence-grounded retrosynthesis (v0.7)
 
 Run `chemguard retro-plan l-malate` to retrieve a supported educational equation, then `chemguard retro-review examples/retro_candidates.json` to see a fabricated source rejected even when the equation is balanced. `chemguard retro-benchmark` compares four simulated admission policies. See the [literature review](RETROSYNTHESIS.md). Passing verifies a catalog precedent, not laboratory feasibility. No new chemical pathways are generated.
+
+## Model-output reliability and DFT campaign (v0.10)
+
+Run `chemguard model-eval examples/model_eval_controlled.json --sweep` and inspect risk versus coverage. A unanimous unsupported prediction is still not admitted. Generate matching ORCA inputs with `chemguard dft-prepare dft_jobs`; [DFT plan](DFT_CAMPAIGN.md) explains how to compare the eventual cluster outputs. These are fixed benign molecule calculations, not reaction routes.
